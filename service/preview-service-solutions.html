@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,9 @@
   <!-- Google Fonts: Inter, DM Serif Display, Abril Fatface, JetBrains Mono, Vesper Libre -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vesper+Libre:wght@400;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vesper+Libre:wght@400;700&display=swap"
+    rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -125,17 +128,32 @@
       transition: left 0.55s ease;
     }
 
-    .animated-pop-btn:hover::before { left: 130%; }
-    .animated-pop-btn:hover { transform: translateY(-2px) scale(1.04); }
-    .animated-pop-btn:active { transform: scale(0.95); }
-    .animated-pop-btn .btn-arrow { transition: transform 0.25s ease; }
-    .animated-pop-btn:hover .btn-arrow { transform: translateX(4px); }
+    .animated-pop-btn:hover::before {
+      left: 130%;
+    }
+
+    .animated-pop-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .animated-pop-btn:active {
+      transform: scale(0.95);
+    }
+
+    .animated-pop-btn .btn-arrow {
+      transition: transform 0.25s ease;
+    }
+
+    .animated-pop-btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
 
     .pop-btn-soft {
       background: #FFF5F2;
       color: #D94E28;
       border: 1px solid #FFD6CA;
     }
+
     .pop-btn-soft:hover {
       background: #FF4D1F;
       color: #FFFFFF;
@@ -147,6 +165,7 @@
       color: #FFFFFF;
       box-shadow: 0 8px 20px -6px rgba(255, 77, 31, 0.42);
     }
+
     .pop-btn-coral:hover {
       background: #E83F12;
       box-shadow: 0 12px 26px -6px rgba(255, 77, 31, 0.55);
@@ -156,6 +175,7 @@
       background: #0B0E23;
       color: #FFFFFF;
     }
+
     .pop-btn-obsidian:hover {
       background: #1E293B;
       box-shadow: 0 12px 24px -6px rgba(11, 14, 35, 0.35);
@@ -166,6 +186,7 @@
       color: #059669;
       border: 1px solid #A7F3D0;
     }
+
     .pop-btn-mint:hover {
       background: #03C988;
       color: #0B0E23;
@@ -211,6 +232,7 @@
     }
   </style>
 </head>
+
 <body class="bg-white text-[#0B0E23] min-h-screen flex flex-col font-sans antialiased overflow-x-hidden">
 
   <!-- ======================================================== -->
@@ -228,15 +250,20 @@
 
         <!-- Desktop Navigation Links -->
         <nav class="hidden md:flex items-center gap-9">
-          <a href="../index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">Home</a>
-          <a href="../about/index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">About Us</a>
-          <a href="index.html" class="text-sm font-semibold text-[#0B0E23] relative py-1 border-b-2 border-[#FF4D1F]">Services</a>
-          <a href="../contact/index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">Contact</a>
+          <a href="../index.html"
+            class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">Home</a>
+          <a href="../about/index.html"
+            class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">About Us</a>
+          <a href="index.html"
+            class="text-sm font-semibold text-[#0B0E23] relative py-1 border-b-2 border-[#FF4D1F]">Services</a>
+          <a href="../contact/index.html"
+            class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">Contact</a>
         </nav>
 
         <!-- Navbar CTA Button -->
         <div class="hidden lg:flex items-center">
-          <a href="../contact/index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#FF4D1F] hover:bg-[#E83F12] transition-all shadow-[0_2px_12px_rgba(255,77,31,0.25)] hover:shadow-[0_4px_18px_rgba(255,77,31,0.4)] hover:-translate-y-0.5">
+          <a href="../contact/index.html"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#FF4D1F] hover:bg-[#E83F12] transition-all shadow-[0_2px_12px_rgba(255,77,31,0.25)] hover:shadow-[0_4px_18px_rgba(255,77,31,0.4)] hover:-translate-y-0.5">
             <span>Opportunity Review</span>
           </a>
         </div>
@@ -253,8 +280,12 @@
     <section id="service-hero-stage" class="service-hero-section">
       <!-- Ambient Studio Soft Diffusion Blobs -->
       <div class="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        <div class="ambient-studio-haze absolute right-[10%] top-[8%] w-[580px] h-[500px] bg-gradient-to-tr from-[#EFF8F6] via-[#E2F3EE]/60 to-transparent rounded-full blur-3xl -z-10"></div>
-        <div class="ambient-studio-haze absolute right-[35%] bottom-[5%] w-[420px] h-[360px] bg-gradient-to-tr from-[#FF4D1F]/[0.025] to-transparent rounded-full blur-3xl -z-10"></div>
+        <div
+          class="ambient-studio-haze absolute right-[10%] top-[8%] w-[580px] h-[500px] bg-gradient-to-tr from-[#EFF8F6] via-[#E2F3EE]/60 to-transparent rounded-full blur-3xl -z-10">
+        </div>
+        <div
+          class="ambient-studio-haze absolute right-[35%] bottom-[5%] w-[420px] h-[360px] bg-gradient-to-tr from-[#FF4D1F]/[0.025] to-transparent rounded-full blur-3xl -z-10">
+        </div>
       </div>
 
       <!-- Protective Scrim Overlay (hidden on mobile, active on tablet/desktop) -->
@@ -266,11 +297,15 @@
         <div class="marquee-column col-up-1">
           <div class="service-wall-card">
             <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">AMAZON 1P // DIRECT</span>
+              <span
+                class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">AMAZON
+                1P // DIRECT</span>
               <span class="w-2 h-2 rounded-full bg-[#03C988] animate-pulse"></span>
             </div>
-            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Purchase Order (PO) Acceptance &amp; ASN Routing</h3>
-            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Zero chargeback fulfillment: automatic carton ASN labeling and prep dispute defense.</p>
+            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Purchase Order (PO) Acceptance &amp; ASN
+              Routing</h3>
+            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Zero chargeback fulfillment: automatic carton
+              ASN labeling and prep dispute defense.</p>
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px]">
               <span class="text-slate-400 font-semibold">$48,250.00 Ingested</span>
               <span class="text-emerald-600 font-bold">100% ASN COMPLIANT</span>
@@ -278,11 +313,15 @@
           </div>
           <div class="service-wall-card">
             <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[9.5px] font-bold text-[#FF4D1F] bg-rose-50 px-2 py-0.5 rounded border border-rose-200">BUY BOX DEFENSE</span>
+              <span
+                class="font-mono text-[9.5px] font-bold text-[#FF4D1F] bg-rose-50 px-2 py-0.5 rounded border border-rose-200">BUY
+                BOX DEFENSE</span>
               <span class="w-2 h-2 rounded-full bg-[#FF4D1F]"></span>
             </div>
-            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Buy Box Defense &amp; Hijacker Suppression</h3>
-            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Algorithmic repricing defense and rogue merchant brand registry enforcement.</p>
+            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Buy Box Defense &amp; Hijacker
+              Suppression</h3>
+            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Algorithmic repricing defense and rogue
+              merchant brand registry enforcement.</p>
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px]">
               <span class="text-slate-400 font-semibold">ASIN B08N5W</span>
               <span class="text-[#FF4D1F] font-bold">99.8% BUY BOX LOCKED</span>
@@ -291,11 +330,15 @@
           <!-- Loop Duplicates -->
           <div class="service-wall-card" aria-hidden="true">
             <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">AMAZON 1P // DIRECT</span>
+              <span
+                class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">AMAZON
+                1P // DIRECT</span>
               <span class="w-2 h-2 rounded-full bg-[#03C988] animate-pulse"></span>
             </div>
-            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Purchase Order (PO) Acceptance &amp; ASN Routing</h3>
-            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Zero chargeback fulfillment: automatic carton ASN labeling and prep dispute defense.</p>
+            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Purchase Order (PO) Acceptance &amp; ASN
+              Routing</h3>
+            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Zero chargeback fulfillment: automatic carton
+              ASN labeling and prep dispute defense.</p>
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px]">
               <span class="text-slate-400 font-semibold">$48,250.00 Ingested</span>
               <span class="text-emerald-600 font-bold">100% ASN COMPLIANT</span>
@@ -306,11 +349,15 @@
         <div class="marquee-column col-down-2">
           <div class="service-wall-card">
             <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">DISPUTE RECOVERY</span>
+              <span
+                class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">DISPUTE
+                RECOVERY</span>
               <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
             </div>
-            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Shortage Reconciliations &amp; Clawback Defense</h3>
-            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Filing proof-of-delivery documentation to overturn unearned Amazon deductions.</p>
+            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Shortage Reconciliations &amp; Clawback
+              Defense</h3>
+            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Filing proof-of-delivery documentation to
+              overturn unearned Amazon deductions.</p>
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px]">
               <span class="text-slate-400 font-semibold">Dispute #CB-4019</span>
               <span class="text-emerald-600 font-bold">+$12,450 RECOVERED</span>
@@ -327,7 +374,8 @@
               <span class="text-[8.5px] font-mono text-emerald-400 font-bold">24/7 DISPATCH</span>
             </div>
             <h3 class="font-bold text-[14px] text-white leading-snug mb-1">Dedicated Account Operations Operator</h3>
-            <p class="text-[11px] text-slate-300 mb-2.5 leading-relaxed">Veteran marketplace operator to execute ticket disputes and catalog audits.</p>
+            <p class="text-[11px] text-slate-300 mb-2.5 leading-relaxed">Veteran marketplace operator to execute ticket
+              disputes and catalog audits.</p>
             <div class="pt-2 border-t border-slate-800 flex items-center justify-between font-mono text-[10.5px]">
               <span class="text-slate-400 font-semibold">Live Human Operator</span>
               <span class="text-[#03C988] font-bold">SLA: &lt; 2-HR RESPONSE</span>
@@ -336,11 +384,15 @@
           <!-- Loop Duplicates -->
           <div class="service-wall-card" aria-hidden="true">
             <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">DISPUTE RECOVERY</span>
+              <span
+                class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">DISPUTE
+                RECOVERY</span>
               <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
             </div>
-            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Shortage Reconciliations &amp; Clawback Defense</h3>
-            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Filing proof-of-delivery documentation to overturn unearned Amazon deductions.</p>
+            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Shortage Reconciliations &amp; Clawback
+              Defense</h3>
+            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Filing proof-of-delivery documentation to
+              overturn unearned Amazon deductions.</p>
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px]">
               <span class="text-slate-400 font-semibold">Dispute #CB-4019</span>
               <span class="text-emerald-600 font-bold">+$12,450 RECOVERED</span>
@@ -359,13 +411,16 @@
             </span>
           </div>
 
-          <h1 class="heading-serif text-[40px] sm:text-[50px] lg:text-[58px] xl:text-[62px] font-normal leading-[1.08] tracking-tight text-[#0B0E23]">
+          <h1
+            class="heading-serif text-[40px] sm:text-[50px] lg:text-[58px] xl:text-[62px] font-normal leading-[1.08] tracking-tight text-[#0B0E23]">
             Find the next <br>
             <span class="italic font-normal text-slate-600">right move.</span>
           </h1>
 
           <p class="heading-serif text-[17px] sm:text-[19px] leading-[1.65] text-slate-700 font-normal max-w-xl">
-            Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.15em;" class="inline-block font-normal">X</span> helps e-commerce marketplace vendors make sense of catalog and vendor portal complexity&mdash;then focus on the fixes and opportunities that matter.
+            Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.15em;"
+              class="inline-block font-normal">X</span> helps e-commerce marketplace vendors make sense of catalog and
+            vendor portal complexity&mdash;then focus on the fixes and opportunities that matter.
           </p>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
@@ -380,16 +435,19 @@
 
               <a href="../contact/index.html" class="btn-action-primary group w-full sm:w-auto">
                 <span>Talk through your account</span>
-                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </a>
             </div>
 
             <a href="#services" class="btn-action-secondary group w-full sm:w-auto text-center justify-center">
               <span>Explore our services</span>
-              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#FF4D1F] transition-all duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              <svg
+                class="w-4 h-4 text-slate-400 group-hover:text-[#FF4D1F] transition-all duration-200 group-hover:translate-x-0.5"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
           </div>
@@ -410,30 +468,37 @@
 
       <!-- DARK OBSIDIAN (#0B0E23) ORGANIC SIDE BLOBS (Exact Image 2 Placement) -->
       <!-- Top-Left Dark Ring Accent -->
-      <svg class="side-blob-svg -top-12 -left-12 w-44 h-44 text-[#0B0E23]" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-        <circle cx="90" cy="90" r="68" stroke="currentColor" stroke-width="26" stroke-opacity="0.92"/>
+      <svg class="side-blob-svg -top-12 -left-12 w-44 h-44 text-[#0B0E23]" viewBox="0 0 200 200" fill="none"
+        aria-hidden="true">
+        <circle cx="90" cy="90" r="68" stroke="currentColor" stroke-width="26" stroke-opacity="0.92" />
       </svg>
 
       <!-- Bottom-Left Sweeping Dark Obsidian Blob + Coral Accent Dot -->
-      <svg class="side-blob-svg -bottom-10 -left-16 w-72 sm:w-96 h-72 sm:h-96 text-[#0B0E23]" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-        <path d="M-40 160 C 30 130, 80 185, 130 225 C 185 270, 275 235, 310 295 C 340 345, 290 420, 210 430 L -40 430 Z" fill="currentColor"/>
-        <circle cx="290" cy="195" r="14" fill="#FF4D1F" fill-opacity="0.92"/>
+      <svg class="side-blob-svg -bottom-10 -left-16 w-72 sm:w-96 h-72 sm:h-96 text-[#0B0E23]" viewBox="0 0 400 400"
+        fill="none" aria-hidden="true">
+        <path d="M-40 160 C 30 130, 80 185, 130 225 C 185 270, 275 235, 310 295 C 340 345, 290 420, 210 430 L -40 430 Z"
+          fill="currentColor" />
+        <circle cx="290" cy="195" r="14" fill="#FF4D1F" fill-opacity="0.92" />
       </svg>
 
       <!-- Top-Right Organic Dark Obsidian Blob + Emerald Accent Dot -->
-      <svg class="side-blob-svg -top-10 -right-14 w-72 sm:w-96 h-72 sm:h-96 text-[#0B0E23]" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-        <path d="M430 -20 L 220 -20 C 175 25, 185 95, 235 120 C 280 142, 240 205, 295 235 C 350 265, 385 230, 430 260 Z" fill="currentColor"/>
-        <circle cx="215" cy="215" r="10" fill="#03C988" fill-opacity="0.92"/>
+      <svg class="side-blob-svg -top-10 -right-14 w-72 sm:w-96 h-72 sm:h-96 text-[#0B0E23]" viewBox="0 0 400 400"
+        fill="none" aria-hidden="true">
+        <path d="M430 -20 L 220 -20 C 175 25, 185 95, 235 120 C 280 142, 240 205, 295 235 C 350 265, 385 230, 430 260 Z"
+          fill="currentColor" />
+        <circle cx="215" cy="215" r="10" fill="#03C988" fill-opacity="0.92" />
       </svg>
 
       <div class="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
 
         <!-- Centered Editorial Header (Matching Image 2) -->
         <div class="text-center mb-14 lg:mb-16">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-slate-100 text-[#0B0E23] font-mono text-[10px] font-bold uppercase tracking-widest mb-4">
+          <span
+            class="inline-block px-4 py-1.5 rounded-full bg-slate-100 text-[#0B0E23] font-mono text-[10px] font-bold uppercase tracking-widest mb-4">
             OUR SOLUTIONS
           </span>
-          <h2 class="heading-serif text-[34px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.12] tracking-tight text-[#0B0E23]">
+          <h2
+            class="heading-serif text-[34px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.12] tracking-tight text-[#0B0E23]">
             Focused Solutions for E-Commerce Growth
           </h2>
         </div>
@@ -447,7 +512,8 @@
               <div>
                 <div class="card-organic-badge badge-blob-1">01</div>
                 <h3 class="text-[17px] font-bold text-[#0B0E23] mb-2 leading-snug">
-                  Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;" class="inline-block font-normal">X</span> Opportunity Audit
+                  Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;"
+                    class="inline-block font-normal">X</span> Opportunity Audit
                 </h3>
                 <p class="text-[12.5px] text-slate-500 leading-relaxed mb-6">
                   Understand the opportunity before committing to a larger engagement.
@@ -466,7 +532,8 @@
               <div>
                 <div class="card-organic-badge badge-blob-2">02</div>
                 <h3 class="text-[17px] font-bold text-[#0B0E23] mb-2 leading-snug">
-                  Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;" class="inline-block font-normal">X</span> Growth Optimization
+                  Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;"
+                    class="inline-block font-normal">X</span> Growth Optimization
                 </h3>
                 <p class="text-[12.5px] text-slate-500 leading-relaxed mb-6">
                   Turn identified opportunities into practical catalog improvements.
@@ -501,7 +568,8 @@
               <div>
                 <div class="card-organic-badge badge-blob-3">03</div>
                 <h3 class="text-[17px] font-bold text-[#0B0E23] mb-2 leading-snug">
-                  Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;" class="inline-block font-normal">X</span> Enterprise
+                  Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;"
+                    class="inline-block font-normal">X</span> Enterprise
                 </h3>
                 <p class="text-[12.5px] text-slate-500 leading-relaxed mb-6">
                   Broader optimization across larger catalogs and multiple workstreams.
@@ -521,20 +589,25 @@
     <!-- ======================================================== -->
     <!-- SPRING POP-UP MODAL FOR SOLUTION DETAILS                 -->
     <!-- ======================================================== -->
-    <div id="solution-pop-modal" class="pop-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pop-title" onclick="handleBackdropClick(event)">
+    <div id="solution-pop-modal" class="pop-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pop-title"
+      onclick="handleBackdropClick(event)">
       <div class="pop-modal-card">
-        <div id="pop-header-bar" class="bg-[#0B0E23] text-white px-7 py-4 flex items-center justify-between border-b-2 border-[#FF4D1F]">
+        <div id="pop-header-bar"
+          class="bg-[#0B0E23] text-white px-7 py-4 flex items-center justify-between border-b-2 border-[#FF4D1F]">
           <span id="pop-stage" class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#FF4D1F]">
             SOLUTION 02 &bull; CORE RETAINER
           </span>
-          <button type="button" onclick="closeSolutionPop()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg leading-none cursor-pointer transition-colors" aria-label="Close modal">
+          <button type="button" onclick="closeSolutionPop()"
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg leading-none cursor-pointer transition-colors"
+            aria-label="Close modal">
             &times;
           </button>
         </div>
 
         <div class="p-7 sm:p-9 space-y-6">
           <div>
-            <h3 id="pop-title" class="heading-serif text-[28px] sm:text-[32px] font-normal text-[#0B0E23] leading-snug mb-2">
+            <h3 id="pop-title"
+              class="heading-serif text-[28px] sm:text-[32px] font-normal text-[#0B0E23] leading-snug mb-2">
               CommerceX Growth Optimization
             </h3>
             <p id="pop-desc" class="text-[14.5px] text-slate-600 leading-relaxed"></p>
@@ -544,7 +617,8 @@
             <span class="font-mono text-[10.5px] font-bold uppercase tracking-widest text-slate-400 block mb-3.5">
               Key Deliverables Included
             </span>
-            <ul id="pop-deliverables" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[13px] text-slate-700"></ul>
+            <ul id="pop-deliverables"
+              class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[13px] text-slate-700"></ul>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-[12.5px] text-slate-600">
@@ -553,10 +627,12 @@
           </div>
 
           <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <button type="button" onclick="closeSolutionPop()" class="text-xs font-semibold text-slate-400 hover:text-[#0B0E23] cursor-pointer">
+            <button type="button" onclick="closeSolutionPop()"
+              class="text-xs font-semibold text-slate-400 hover:text-[#0B0E23] cursor-pointer">
               Close preview
             </button>
-            <a id="pop-cta" href="../contact/index.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#FF4D1F] hover:bg-[#E83F12] transition-all">
+            <a id="pop-cta" href="../contact/index.html"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#FF4D1F] hover:bg-[#E83F12] transition-all">
               <span id="pop-cta-text">Discuss Growth Optimization</span>
               <span>&rarr;</span>
             </a>
@@ -678,5 +754,5 @@
   </script>
 
 </body>
-</html>
 
+</html>
