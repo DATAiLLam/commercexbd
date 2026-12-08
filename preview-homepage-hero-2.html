@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Modern Homepage Hero | CommerceX by Dataillam</title>
+  <meta name="description" content="E-commerce growth opportunities identified through data-led analysis and targeted optimization. Powered by Dataillam.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vesper+Libre:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ======================================================== */
+    /* MODERN CENTERED EDITORIAL + SHOWCASE DOCK HERO           */
+    /* ======================================================== */
+    .hero-modern-root {
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      padding-top: 7.5rem;
+      padding-bottom: 4.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-modern-root {
+        padding-top: 8.5rem;
+        padding-bottom: 5.5rem;
+      }
+    }
+
+    /* Ultra-subtle top ambient studio wash */
+    .hero-studio-wash {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 480px;
+      background: radial-gradient(ellipse at center, rgba(3, 201, 136, 0.08) 0%, rgba(255, 77, 31, 0.05) 45%, transparent 72%);
+      filter: blur(40px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Showcase Bento Cards */
+    .showcase-card {
+      border-radius: 22px;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+    }
+
+    .showcase-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .diag-row {
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .diag-row:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-[#0B0E23] antialiased">
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="fixed top-0 left-0 right-0 z-50 nav-section-two">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[80px]">
+
+        <a href="index.html" class="brand-lockup group" aria-label="CommerceX Home">
+          <img src="img/Frame 37.png" alt="CommerceX Emblem" class="brand-emblem">
+          <img src="img/without background name.png" alt="CommerceX by DATAiLLAM" class="brand-wordmark">
+        </a>
+
+        <nav class="hidden md:flex items-center gap-9">
+          <a href="index.html" class="nav-link-light active">Home</a>
+          <a href="about/index.html" class="nav-link-light">About Us</a>
+          <a href="service/index.html" class="nav-link-light">Services</a>
+          <a href="contact/index.html" class="nav-link-light">Contact</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center">
+          <a href="contact/index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#FF4D1F] hover:bg-[#E83F12] transition-all shadow-[0_2px_12px_rgba(255,77,31,0.3)]">
+            <span>Opportunity Review</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" class="md:hidden text-slate-800 hover:text-black p-2 rounded-lg hover:bg-slate-100 transition-colors" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-6 py-6 shadow-2xl">
+      <div class="flex flex-col gap-4 text-sm font-semibold uppercase tracking-wider">
+        <a href="index.html" class="text-[#0B0E23] font-bold py-2 border-b border-slate-100">Home</a>
+        <a href="about/index.html" class="text-slate-600 py-2 border-b border-slate-100">About Us</a>
+        <a href="service/index.html" class="text-slate-600 py-2 border-b border-slate-100">Services</a>
+        <a href="contact/index.html" class="text-slate-600 py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="flex-grow">
+
+    <!-- ===== COMPLETELY NEW MODERN HERO ===== -->
+    <section class="hero-modern-root border-b border-slate-100">
+      <div class="hero-studio-wash" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+
+        <!-- 1. CENTERED COMMANDING STATEMENT -->
+        <div class="max-w-4xl mx-auto text-center space-y-6 mb-14 lg:mb-16">
+
+          <!-- Clean Eyebrow -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200">
+            <span class="w-2 h-2 rounded-full bg-[#FF4D1F]"></span>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B0E23]">
+              Amazon &amp; Marketplace Intelligence
+            </span>
+          </div>
+
+          <!-- Large Editorial Serif Headline -->
+          <h1 class="heading-serif text-[42px] sm:text-[56px] lg:text-[68px] font-normal leading-[1.04] tracking-tight text-[#0B0E23]">
+            E-Commerce Growth Opportunities, <br class="hidden md:inline">
+            <span class="italic text-slate-500">Identified Before</span> Day One.
+          </h1>
+
+          <!-- Crisp Single-Sentence Subheadline -->
+          <p class="text-[16.5px] sm:text-[18.5px] leading-[1.65] text-slate-600 max-w-2xl mx-auto font-normal">
+            Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.15em;" class="inline-block font-normal">X</span> uncovers hidden catalog gaps, operational friction, and marketplace margin opportunities grounded in empirical data before your first conversation.
+          </p>
+
+          <!-- Centered Dual Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+            <a href="contact/index.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-[13px] font-bold uppercase tracking-wider text-white bg-[#FF4D1F] hover:bg-[#E83F12] transition-all shadow-[0_10px_28px_-6px_rgba(255,77,31,0.45)] hover:-translate-y-0.5">
+              <span>Request an Opportunity Review</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="about/index.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-[13px] font-bold uppercase tracking-wider text-[#0B0E23] bg-white border border-slate-300 hover:border-[#0B0E23] transition-all">
+              <span>Discover Our Approach</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- 2. MODERN 3-PANEL ARCHITECTURAL SHOWCASE DOCK -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+          <!-- Panel A (4 cols): Framed Studio Portrait Card -->
+          <div class="lg:col-span-4 showcase-card bg-[#EFF8F6] border border-emerald-100 overflow-hidden relative min-h-[320px] flex flex-col justify-end p-6">
+            <img
+              src="img/imgi_3_default.png"
+              alt="CommerceX Marketplace Strategist"
+              class="absolute inset-x-0 bottom-0 w-[86%] mx-auto h-[92%] object-contain object-bottom pointer-events-none select-none"
+            >
+            <div class="relative z-10 bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-xl px-4 py-3 shadow-sm flex items-center justify-between">
+              <div>
+                <span class="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#059669] block">Human Operators</span>
+                <span class="text-[13px] font-bold text-[#0B0E23]">Verified in Commercial Context</span>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#03C988] shrink-0"></span>
+            </div>
+          </div>
+
+          <!-- Panel B (5 cols): Deep Obsidian Pre-Call Intelligence Engine -->
+          <div class="lg:col-span-5 showcase-card bg-[#0B0E23] text-white p-6 sm:p-7 border border-slate-800 shadow-[0_24px_60px_-15px_rgba(11,14,35,0.28)] flex flex-col justify-between">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#FF4D1F] block">PRE-CALL DIAGNOSTIC</span>
+                <h2 class="heading-serif text-[22px] font-normal text-white mt-0.5">What we surface first</h2>
+              </div>
+              <span class="font-mono text-[10px] font-bold text-[#03C988] bg-[#03C988]/15 px-2.5 py-1 rounded-full">
+                EMPIRICAL DATA
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="diag-row">
+                <div>
+                  <span class="text-[13.5px] font-semibold text-white block">Catalog &amp; Variation Integrity</span>
+                  <span class="text-[11.5px] text-slate-400">Suppressed ASINs, broken nodes &amp; flat-file gaps</span>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-[#03C988] shrink-0">AUDITED</span>
+              </div>
+
+              <div class="diag-row">
+                <div>
+                  <span class="text-[13.5px] font-semibold text-white block">Buy Box &amp; 3P Price Parity</span>
+                  <span class="text-[11.5px] text-slate-400">Rogue seller leaks &amp; margin erosion points</span>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-[#FF4D1F] shrink-0">FLAGGED</span>
+              </div>
+
+              <div class="diag-row">
+                <div>
+                  <span class="text-[13.5px] font-semibold text-white block">1P Chargeback &amp; PO Friction</span>
+                  <span class="text-[11.5px] text-slate-400">ASN compliance, shortages &amp; Co-Op variances</span>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-slate-300 shrink-0">RANKED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel C (3 cols): Bold Coral Outcome Card -->
+          <a href="contact/index.html" class="lg:col-span-3 showcase-card bg-[#FF4D1F] text-white p-6 sm:p-7 flex flex-col justify-between group shadow-[0_20px_50px_-15px_rgba(255,77,31,0.4)]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-white/85">
+                DAY ONE BRIEFING
+              </span>
+              <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-1">
+                &rarr;
+              </span>
+            </div>
+
+            <div class="my-6">
+              <div class="heading-serif text-[44px] leading-none font-normal text-white mb-2">
+                24h
+              </div>
+              <p class="text-[14px] font-semibold text-white leading-snug">
+                Structured diagnostic turnaround before any ongoing commitment.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/25 text-[12px] font-semibold text-white/90">
+              Zero generic sales pitches &rarr;
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    }
+  </script>
+</body>
+</html>

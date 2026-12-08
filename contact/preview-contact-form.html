@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Warm Editorial Contact | CommerceX by Dataillam</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vesper+Libre:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Contact CSS -->
+  <link rel="stylesheet" href="contact.css">
+
+  <style>
+    /* ======================================================== */
+    /* AWWWARDS WARM EDITORIAL CONTACT SECTION (COMMERCEX)      */
+    /* Warm Cream #F5F3EE + Sweeping Brand Dome + Tilted Pills  */
+    /* ======================================================== */
+    .warm-editorial-section {
+      background-color: #FFFFFF;
+      color: #0B0E23;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Massive Sweeping Bottom Dome (Exact Reference Silhouette in Brand Color) */
+    .sweeping-brand-dome {
+      position: absolute;
+      left: 50%;
+      bottom: -360px;
+      transform: translateX(-50%);
+      width: 155%;
+      min-width: 1100px;
+      height: 760px;
+      border-radius: 50% 50% 0 0;
+      background: #FF4D1F; /* CommerceX Coral Dome */
+      pointer-events: none;
+      z-index: 0;
+      transition: background-color 0.35s ease;
+    }
+
+    .sweeping-brand-dome.mint-dome {
+      background: #03C988; /* Optional Emerald Mint Dome */
+    }
+
+    @media (min-width: 1024px) {
+      .sweeping-brand-dome {
+        bottom: -330px;
+        height: 820px;
+      }
+    }
+
+    /* Tilted Editorial Sticker Pills (like reference) */
+    .editorial-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: 9999px;
+      border: 1.5px solid #0B0E23;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0B0E23;
+      box-shadow: 0 4px 12px rgba(11, 14, 35, 0.06);
+      user-select: none;
+      white-space: nowrap;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .editorial-sticker:hover {
+      transform: scale(1.06) rotate(0deg) !important;
+    }
+
+    .sticker-mint { background: #03C988; color: #0B0E23; }
+    .sticker-coral-soft { background: #FFEAE4; color: #0B0E23; }
+    .sticker-white { background: #FFFFFF; color: #0B0E23; }
+    .sticker-coral { background: #FF4D1F; color: #FFFFFF; }
+
+    /* Clean Framed Editorial Sheet over the Sweeping Dome */
+    .editorial-form-sheet {
+      background: #FFFFFF;
+      border: 1.5px solid #0B0E23;
+      border-radius: 24px;
+      box-shadow: 0 28px 65px -16px rgba(11, 14, 35, 0.22);
+    }
+
+    /* Minimalist Underline Inputs */
+    .underline-field {
+      width: 100%;
+      padding: 8px 0 9px;
+      border: none;
+      border-bottom: 1.5px solid #CBD5E1;
+      border-radius: 0;
+      background: transparent;
+      color: #0B0E23;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .underline-field::placeholder {
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    .underline-field:focus {
+      border-bottom-color: #0B0E23;
+    }
+
+    .underline-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #64748B;
+      margin-bottom: 1px;
+    }
+
+    /* Quick Dome Color Switcher */
+    .preview-switcher {
+      position: fixed;
+      bottom: 18px;
+      right: 24px;
+      z-index: 100;
+      background: rgba(11, 14, 35, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 5px 6px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 12px 28px -6px rgba(11, 14, 35, 0.35);
+    }
+
+    .preview-switch-btn {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94A3B8;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .preview-switch-btn.active {
+      background: #FF4D1F;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0B0E23] min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Quick Dome Color Switcher -->
+  <div class="preview-switcher">
+    <span class="text-[10px] font-mono text-slate-400 px-2 hidden sm:inline">DOME SHAPE:</span>
+    <button type="button" id="sw-coral" class="preview-switch-btn active" onclick="setDomeColor('coral')">Coral (#FF4D1F)</button>
+    <button type="button" id="sw-mint" class="preview-switch-btn" onclick="setDomeColor('mint')">Emerald (#03C988)</button>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-[80px]">
+        <a href="../index.html" class="brand-lockup group" aria-label="CommerceX Home">
+          <img src="../img/Frame 37.png" alt="CommerceX Logo" class="brand-emblem">
+          <img src="../img/without background name.png" alt="CommerceX by DATAiLLAM" class="brand-wordmark">
+        </a>
+        <nav class="hidden md:flex items-center gap-9">
+          <a href="../index.html" class="nav-link-light">Home</a>
+          <a href="../about/index.html" class="nav-link-light">About Us</a>
+          <a href="../service/index.html" class="nav-link-light">Services</a>
+          <a href="index.html" class="nav-link-light active">Contact</a>
+        </nav>
+        <div class="hidden lg:flex items-center">
+          <a href="#review-form" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#FF4D1F]">
+            Opportunity Review
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT: WARM EDITORIAL + SWEEPING DOME ========== -->
+  <main class="flex-grow pt-[80px]">
+    <section id="review-form" class="warm-editorial-section py-16 sm:py-20 lg:py-24">
+
+      <!-- Massive Sweeping Dome Rising from Bottom -->
+      <div id="brand-dome" class="sweeping-brand-dome" aria-hidden="true"></div>
+
+      <div class="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
+
+        <!-- ================================================ -->
+        <!-- TOP EDITORIAL HEADLINE STAGE + FLOATING STICKERS -->
+        <!-- ================================================ -->
+        <div class="relative max-w-3xl mx-auto text-center mb-12 lg:mb-14">
+
+          <!-- Floating Tilted Stickers (Desktop) -->
+          <span class="editorial-sticker sticker-mint hidden md:inline-flex absolute -left-24 top-4" style="transform: rotate(-11deg);">
+            1P Vendor Central
+          </span>
+          <span class="editorial-sticker sticker-white hidden md:inline-flex absolute -left-16 bottom-2" style="transform: rotate(7deg);">
+            24h Turnaround
+          </span>
+          <span class="editorial-sticker sticker-coral-soft hidden md:inline-flex absolute -right-24 top-2" style="transform: rotate(9deg);">
+            No Generic Pitches
+          </span>
+          <span class="editorial-sticker sticker-mint hidden md:inline-flex absolute -right-20 bottom-4" style="transform: rotate(-8deg);">
+            3P &amp; Hybrid
+          </span>
+
+          <!-- Subtle Coral Loop Accent behind Headline -->
+          <div class="inline-block relative">
+            <svg class="w-40 h-10 mx-auto -mb-3 text-[#FF4D1F]/70 hidden sm:block" viewBox="0 0 180 44" fill="none" aria-hidden="true">
+              <ellipse cx="90" cy="22" rx="84" ry="15" stroke="currentColor" stroke-width="1.5" transform="rotate(-4 90 22)"/>
+            </svg>
+            <h2 class="heading-serif text-[42px] sm:text-[54px] lg:text-[64px] font-normal text-[#0B0E23] leading-[1.03] tracking-tight">
+              Tell us about <br>
+              <span class="italic font-normal">your account.</span>
+            </h2>
+          </div>
+
+          <p class="text-[15.5px] sm:text-[16.5px] text-slate-600 leading-relaxed max-w-xl mx-auto mt-4">
+            Submit your marketplace profile for a structured diagnostic before our initial briefing.
+          </p>
+
+          <!-- Mobile Stickers Row -->
+          <div class="flex md:hidden flex-wrap justify-center gap-2 mt-5">
+            <span class="editorial-sticker sticker-mint text-[10px]" style="transform: rotate(-2deg);">1P &amp; 3P</span>
+            <span class="editorial-sticker sticker-white text-[10px]" style="transform: rotate(2deg);">24h Turnaround</span>
+            <span class="editorial-sticker sticker-coral-soft text-[10px]" style="transform: rotate(-1deg);">No Generic Pitches</span>
+          </div>
+        </div>
+
+        <!-- ================================================ -->
+        <!-- CENTERED CRISP SHEET OVER THE SWEEPING DOME      -->
+        <!-- ================================================ -->
+        <div class="editorial-form-sheet p-7 sm:p-10 lg:p-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+            <!-- LEFT: SLIM 5-ROW UNDERLINE FORM (7 cols) -->
+            <div class="lg:col-span-7">
+              <form class="space-y-5" onsubmit="return false;">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label class="underline-label">Full Name *</label>
+                    <input type="text" class="underline-field" placeholder="Sarah Jenkins">
+                  </div>
+                  <div>
+                    <label class="underline-label">Business Email *</label>
+                    <input type="email" class="underline-field" placeholder="sarah@yourbrand.com">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label class="underline-label">Phone / WhatsApp *</label>
+                    <input type="tel" class="underline-field" placeholder="+1 (555) 000-0000">
+                  </div>
+                  <div>
+                    <label class="underline-label">Company / Brand Name *</label>
+                    <input type="text" class="underline-field" placeholder="Apex Consumer Products">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="underline-label">Amazon Brand Store or Website URL *</label>
+                  <input type="text" class="underline-field" placeholder="https://amazon.com/yourbrand">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label class="underline-label">Operating Model &amp; Scale *</label>
+                    <select class="underline-field pr-6 cursor-pointer">
+                      <option selected>1P Vendor (50&ndash;250 SKUs)</option>
+                      <option>1P Vendor (250+ SKUs)</option>
+                      <option>3P Seller Central</option>
+                      <option>Hybrid (1P &amp; 3P)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="underline-label">Primary Focus Area</label>
+                    <select class="underline-field pr-6 cursor-pointer">
+                      <option selected>Catalog &amp; Variations</option>
+                      <option>Chargebacks &amp; Shortages</option>
+                      <option>Buy Box &amp; 3P Undercutting</option>
+                      <option>Ad ACoS &amp; Retail Readiness</option>
+                      <option>Full Account Management</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="underline-label">Current Challenges (Optional)</label>
+                  <input type="text" class="underline-field" placeholder="Specific ASIN issues, vendor notifications, or goals...">
+                </div>
+
+                <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <button type="submit" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-[12.5px] font-bold uppercase tracking-wider text-white bg-[#0B0E23] hover:bg-[#FF4D1F] transition-all cursor-pointer">
+                    <span>Request Opportunity Review</span>
+                    <span>&rarr;</span>
+                  </button>
+                  <span class="text-[11.5px] text-slate-400 font-medium">
+                    NDA Protected &middot; Reply within 24h
+                  </span>
+                </div>
+
+              </form>
+            </div>
+
+            <!-- RIGHT: ORIGINAL 3-STEP BRIEFING + DATAiLLAM (5 cols) -->
+            <div class="lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-10 space-y-6">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10.5px] font-bold uppercase tracking-widest text-[#FF4D1F]">
+                  WHAT HAPPENS NEXT
+                </span>
+                <span class="font-mono text-[10px] font-bold text-[#059669] bg-[#EFF8F6] px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  24H BRIEFING
+                </span>
+              </div>
+
+              <div class="space-y-4 text-[13px]">
+                <div class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-[#0B0E23] text-white font-mono text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">01</span>
+                  <div>
+                    <strong class="text-[#0B0E23] block">Preliminary Signal Ingestion</strong>
+                    <span class="text-slate-500 leading-relaxed">We pull active catalog signals, variation hierarchies, and retail readiness flags.</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-[#03C988] text-[#0B0E23] font-mono text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">02</span>
+                  <div>
+                    <strong class="text-[#0B0E23] block">In-Context Operator Review</strong>
+                    <span class="text-slate-500 leading-relaxed">Senior specialists evaluate leaks and rank solutions by impact and effort.</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-[#FF4D1F] text-white font-mono text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">03</span>
+                  <div>
+                    <strong class="text-[#0B0E23] block">Actionable Briefing Discussion</strong>
+                    <span class="text-slate-500 leading-relaxed">A focused 30-minute review session to present findings before any commitment.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DATAiLLAM Lockup -->
+              <div class="pt-5 border-t border-slate-200 flex items-center gap-3">
+                <img src="../img/Frame 37.png" alt="CommerceX" class="w-9 h-9 object-contain shrink-0">
+                <div class="text-[11.5px] text-slate-500 leading-snug">
+                  <span class="font-semibold text-[#0B0E23] block" style="font-family:'Vesper Libre',Georgia,serif;">
+                    DATA<span style="color:#cc0000">i</span>LLAM Private Limited
+                  </span>
+                  <span>Serving global 1P &amp; 3P Amazon brands.</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function setDomeColor(color) {
+      const dome = document.getElementById('brand-dome');
+      document.getElementById('sw-coral').classList.toggle('active', color === 'coral');
+      document.getElementById('sw-mint').classList.toggle('active', color === 'mint');
+      dome.classList.toggle('mint-dome', color === 'mint');
+    }
+  </script>
+</body>
+</html>

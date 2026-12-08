@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CommerceX — Concept 1: The Executive Advisory Ledger</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vesper+Libre:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Service CSS -->
+  <link rel="stylesheet" href="service.css">
+
+  <style>
+    /* ======================================================== */
+    /* CONCEPT 1: THE EXECUTIVE ADVISORY LEDGER                 */
+    /* Bespoke Institutional / Consulting Specification Matrix   */
+    /* ======================================================== */
+    
+    .ledger-container {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 
+        0 20px 45px -15px rgba(11, 14, 35, 0.07),
+        0 1px 3px rgba(11, 14, 35, 0.04);
+    }
+
+    /* Ledger Rows */
+    .ledger-row {
+      position: relative;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 36px 36px;
+      transition: background-color 0.25s ease;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-row:hover {
+      background-color: #FBFDFD;
+    }
+
+    /* Highlighted Middle Tier: Growth Retainer */
+    .ledger-row-featured {
+      background: linear-gradient(90deg, #F9FBFC 0%, #FFFFFF 100%);
+      position: relative;
+    }
+
+    .ledger-row-featured::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #FF4D1F;
+    }
+
+    /* Scope Grid Inside Ledger */
+    .scope-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 24px;
+    }
+
+    @media (max-width: 640px) {
+      .scope-matrix-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .ledger-row {
+        padding: 24px 20px;
+      }
+    }
+
+    .scope-item-bullet {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+    .scope-item-bullet::before {
+      content: '—';
+      color: #94A3B8;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    /* Floating Concept Switcher Pill */
+    .concept-switch-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: #0B0E23;
+      color: #FFFFFF;
+      padding: 6px 8px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 16px 36px -6px rgba(11, 14, 35, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .concept-switch-btn {
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .concept-switch-btn.active {
+      background: #FF4D1F;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(255, 77, 31, 0.4);
+    }
+
+    .concept-switch-btn:not(.active) {
+      color: #94A3B8;
+    }
+
+    .concept-switch-btn:not(.active):hover {
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0B0E23] min-h-screen flex flex-col font-sans antialiased overflow-x-hidden">
+
+  <!-- ======================================================== -->
+  <!-- FLOATING CONCEPT SWITCHER (SWITCH BETWEEN IDEA 1 & 2)    -->
+  <!-- ======================================================== -->
+  <div class="concept-switch-bar">
+    <span class="text-[11px] font-mono text-slate-400 px-3 hidden sm:inline">COMPARE CONCEPTS:</span>
+    <a href="preview-idea-1.html" class="concept-switch-btn active">Idea 1: Advisory Ledger</a>
+    <a href="preview-idea-2.html" class="concept-switch-btn">Idea 2: Interactive Dossier</a>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- NAVBAR: CLEAN WHITE BRAND NAVBAR                         -->
+  <!-- ======================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[70px]">
+        <a href="../index.html" class="brand-lockup group" aria-label="CommerceX Home">
+          <img src="../img/Frame 37.png" alt="CommerceX Emblem" class="brand-emblem">
+          <img src="../img/without background name.png" alt="CommerceX by DATAiLLAM" class="brand-wordmark">
+        </a>
+
+        <nav class="hidden md:flex items-center gap-9">
+          <a href="../index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">Home</a>
+          <a href="../about/index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">About Us</a>
+          <a href="index.html" class="text-sm font-semibold text-[#0B0E23] relative py-1 border-b-2 border-[#FF4D1F]">Services</a>
+          <a href="../contact/index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">Contact</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center">
+          <a href="../contact/index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#FF4D1F] hover:bg-[#E83F12] transition-all shadow-[0_2px_12px_rgba(255,77,31,0.25)] hover:shadow-[0_4px_18px_rgba(255,77,31,0.4)] hover:-translate-y-0.5">
+            <span>Opportunity Review</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 1: APPROVED HERO SECTION                         -->
+    <!-- ======================================================== -->
+    <section id="service-hero-stage" class="service-hero-section">
+      <!-- Ambient Studio Soft Diffusion Blobs -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        <div class="ambient-studio-haze absolute right-[10%] top-[8%] w-[580px] h-[500px] bg-gradient-to-tr from-[#EFF8F6] via-[#E2F3EE]/60 to-transparent rounded-full blur-3xl -z-10"></div>
+        <div class="ambient-studio-haze absolute right-[35%] bottom-[5%] w-[420px] h-[360px] bg-gradient-to-tr from-[#FF4D1F]/[0.025] to-transparent rounded-full blur-3xl -z-10"></div>
+      </div>
+
+      <!-- Scrim Overlay -->
+      <div class="light-editorial-scrim-overlay hidden sm:block"></div>
+
+      <!-- 3D Carousel Wall -->
+      <div id="service-carousel-carrier" class="tilted-carousel-carrier">
+        <div class="marquee-column col-up-1">
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">AMAZON 1P // DIRECT</span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988] animate-pulse"></span>
+            </div>
+            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Purchase Order (PO) Acceptance &amp; ASN Routing</h3>
+            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Zero chargeback fulfillment: automatic carton ASN labeling and prep dispute defense.</p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px]">
+              <span class="text-slate-400 font-semibold">$48,250.00 Ingested</span>
+              <span class="text-emerald-600 font-bold">100% ASN COMPLIANT</span>
+            </div>
+          </div>
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] font-bold text-[#FF4D1F] bg-rose-50 px-2 py-0.5 rounded border border-rose-200">BUY BOX DEFENSE</span>
+              <span class="w-2 h-2 rounded-full bg-[#FF4D1F]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Buy Box Defense &amp; Hijacker Suppression</h3>
+            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Algorithmic repricing defense and rogue merchant brand registry enforcement.</p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px]">
+              <span class="text-slate-400 font-semibold">ASIN B08N5W</span>
+              <span class="text-[#FF4D1F] font-bold">99.8% BUY BOX LOCKED</span>
+            </div>
+          </div>
+          <!-- Loop Duplicate -->
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">AMAZON 1P // DIRECT</span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988] animate-pulse"></span>
+            </div>
+            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Purchase Order (PO) Acceptance &amp; ASN Routing</h3>
+            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Zero chargeback fulfillment: automatic carton ASN labeling and prep dispute defense.</p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px]">
+              <span class="text-slate-400 font-semibold">$48,250.00 Ingested</span>
+              <span class="text-emerald-600 font-bold">100% ASN COMPLIANT</span>
+            </div>
+          </div>
+        </div>
+        <div class="marquee-column col-down-2">
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">DISPUTE RECOVERY</span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Shortage Reconciliations &amp; Clawback Defense</h3>
+            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Filing proof-of-delivery documentation to overturn unearned Amazon deductions.</p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px]">
+              <span class="text-slate-400 font-semibold">Dispute #CB-4019</span>
+              <span class="text-emerald-600 font-bold">+$12,450 RECOVERED</span>
+            </div>
+          </div>
+          <div class="service-wall-card bg-[#0B0E23] text-white border-slate-700">
+            <div class="flex items-center gap-1.5 font-mono text-[9px] font-bold text-slate-200 mb-2">
+              <span class="text-[#FF4D1F]">⌜</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#03C988] animate-pulse"></span>
+              <span>TELEMETRY_ENGINE: ACTIVE</span>
+              <span class="text-[#FF4D1F]">⌟</span>
+            </div>
+            <h3 class="font-bold text-[14px] text-white leading-snug mb-1">Dedicated Account Operations Operator</h3>
+            <p class="text-[11px] text-slate-300 mb-2.5 leading-relaxed">Veteran marketplace operator to execute ticket disputes and catalog audits.</p>
+            <div class="pt-2 border-t border-slate-800 flex items-center justify-between font-mono text-[10.5px]">
+              <span class="text-slate-400 font-semibold">Live Human Operator</span>
+              <span class="text-[#03C988] font-bold">SLA: &lt; 2-HR RESPONSE</span>
+            </div>
+          </div>
+          <!-- Loop Duplicate -->
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">DISPUTE RECOVERY</span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] text-[#0B0E23] leading-snug mb-1">Shortage Reconciliations &amp; Clawback Defense</h3>
+            <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">Filing proof-of-delivery documentation to overturn unearned Amazon deductions.</p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px]">
+              <span class="text-slate-400 font-semibold">Dispute #CB-4019</span>
+              <span class="text-emerald-600 font-bold">+$12,450 RECOVERED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foreground Content -->
+      <div class="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-8 pointer-events-auto">
+        <div class="max-w-2xl lg:max-w-3xl space-y-5 sm:space-y-6">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-[3px] bg-[#FF4D1F] rounded-sm shrink-0"></div>
+            <span class="text-[#FF4D1F] font-mono text-[11px] sm:text-[12px] font-bold tracking-widest uppercase">
+              E-COMMERCE GROWTH, WITH MORE SIGNAL
+            </span>
+          </div>
+
+          <h1 class="heading-serif text-[40px] sm:text-[50px] lg:text-[58px] xl:text-[62px] font-normal leading-[1.08] tracking-tight text-[#0B0E23]">
+            Find the next <br>
+            <span class="italic font-normal text-slate-600">right move.</span>
+          </h1>
+
+          <p class="heading-serif text-[17px] sm:text-[19px] leading-[1.65] text-slate-700 font-normal max-w-xl">
+            Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.15em;" class="inline-block font-normal">X</span> helps e-commerce marketplace vendors make sense of catalog and vendor portal complexity&mdash;then focus on the fixes and opportunities that matter.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+            <div class="btn-sprinkle-wrapper w-full sm:w-auto">
+              <span class="sprinkle-drop sp-1"></span>
+              <span class="sprinkle-drop sp-2"></span>
+              <span class="sprinkle-drop sp-3"></span>
+              <span class="sprinkle-drop sp-4"></span>
+              <span class="sprinkle-drop sp-5"></span>
+              <span class="sprinkle-drop sp-6"></span>
+              <span class="sprinkle-drop sp-7"></span>
+
+              <a href="../contact/index.html" class="btn-action-primary group w-full sm:w-auto">
+                <span>Talk through your account</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+            </div>
+
+            <a href="#services" class="btn-action-secondary group w-full sm:w-auto text-center justify-center">
+              <span>Explore our services</span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#FF4D1F] transition-all duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+          </div>
+
+          <p class="text-[13px] text-slate-500 pt-1 tracking-wide flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-[#03C988] shrink-0"></span>
+            <span>For e-commerce marketplace vendors who want a clearer path from issue to action.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================== -->
+    <!-- SECTION 2: CONCEPT 1 — THE EXECUTIVE ADVISORY LEDGER     -->
+    <!-- A bespoke, high-trust institutional consulting ledger    -->
+    <!-- ======================================================== -->
+    <section id="services" class="relative py-20 lg:py-28 border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-14 pb-8 border-b border-slate-200">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-3.5 mb-3.5">
+              <div class="w-10 h-[3px] bg-[#FF4D1F] rounded-sm shrink-0"></div>
+              <span class="text-[#FF4D1F] font-mono text-[11px] sm:text-[12px] font-bold tracking-widest uppercase">
+                ENGAGEMENT ARCHITECTURE
+              </span>
+            </div>
+            <h2 class="heading-serif text-[32px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.12] tracking-tight text-[#0B0E23]">
+              Focused Solutions for E-Commerce Business Growth.
+            </h2>
+          </div>
+
+          <div class="mt-4 md:mt-0 text-left md:text-right">
+            <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-1">CONTRACT PROTOCOL</span>
+            <span class="text-sm font-semibold text-slate-700">Three calibrated stages: Diagnosis, Optimization, Enterprise</span>
+          </div>
+        </div>
+
+
+        <!-- ==================================================== -->
+        <!-- THE ADVISORY LEDGER (3 HORIZONTAL TIERS)             -->
+        <!-- ==================================================== -->
+        <div class="ledger-container">
+
+          <!-- -------------------------------------------------- -->
+          <!-- TIER 01: OPPORTUNITY AUDIT                         -->
+          <!-- -------------------------------------------------- -->
+          <div class="ledger-row grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Column 1: Identity & Nature (4 cols) -->
+            <div class="lg:col-span-4 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono text-[10.5px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                  TIER 01 // DIAGNOSTIC
+                </span>
+                <span class="font-mono text-[11px] text-slate-400">14-Day Delivery</span>
+              </div>
+
+              <h3 class="heading-serif text-[25px] sm:text-[27px] font-normal text-[#0B0E23] leading-snug">
+                Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.15em;" class="inline-block font-normal">X</span> Opportunity Audit
+              </h3>
+
+              <p class="text-[13.5px] text-slate-600 leading-relaxed">
+                A rigorous diagnostic that reviews agreed catalog and operational indicators, validates relevant issues, and produces a prioritized 60–90 day action roadmap.
+              </p>
+
+              <div class="text-[12px] text-slate-500 pt-1">
+                <span class="font-bold text-[#0B0E23]">Best for:</span> Brands seeking clear data validation before committing to larger ongoing retainer investments.
+              </div>
+            </div>
+
+            <!-- Column 2: Scope Matrix & Deliverables (5 cols) -->
+            <div class="lg:col-span-5 bg-slate-50/80 p-5 sm:p-6 rounded-xl border border-slate-200/80">
+              <span class="font-mono text-[10px] uppercase tracking-widest font-bold text-slate-500 block mb-3">
+                DELIVERABLE DOCKET &amp; SCOPE
+              </span>
+              <div class="scope-matrix-grid">
+                <div class="scope-item-bullet">Catalog &amp; buy box indicators</div>
+                <div class="scope-item-bullet">Severity &amp; confidence scoring</div>
+                <div class="scope-item-bullet">Prioritized issues inventory</div>
+                <div class="scope-item-bullet">Implementation effort estimate</div>
+                <div class="scope-item-bullet">60–90 day optimization roadmap</div>
+                <div class="scope-item-bullet">Executive findings discussion</div>
+              </div>
+            </div>
+
+            <!-- Column 3: Commitment & CTA (3 cols) -->
+            <div class="lg:col-span-3 flex flex-col items-start lg:items-end justify-center space-y-4 lg:pl-4">
+              <div class="text-left lg:text-right">
+                <div class="font-mono text-[10.5px] uppercase tracking-wider text-slate-400 font-bold">COMMITMENT</div>
+                <div class="text-[16px] font-bold text-[#0B0E23]">Fixed Scope Sprint</div>
+                <div class="text-[11.5px] text-slate-500">Zero recurring obligation</div>
+              </div>
+
+              <a href="../contact/index.html" class="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 transition-all hover:-translate-y-0.5 shadow-xs">
+                <span>Request Audit Scope</span>
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+            </div>
+
+          </div>
+
+
+          <!-- -------------------------------------------------- -->
+          <!-- TIER 02: GROWTH OPTIMIZATION (CORE RETAINER)       -->
+          <!-- -------------------------------------------------- -->
+          <div class="ledger-row ledger-row-featured grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Column 1: Identity & Nature (4 cols) -->
+            <div class="lg:col-span-4 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono text-[10.5px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded bg-[#FF4D1F] text-white">
+                  TIER 02 // CORE RETAINER
+                </span>
+                <span class="font-mono text-[11px] text-[#FF4D1F] font-bold">Most Requested</span>
+              </div>
+
+              <h3 class="heading-serif text-[25px] sm:text-[27px] font-normal text-[#0B0E23] leading-snug">
+                Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.15em;" class="inline-block font-normal">X</span> Growth Optimization
+              </h3>
+
+              <p class="text-[13.5px] text-slate-700 leading-relaxed font-medium">
+                An ongoing operational engagement providing hands-on execution: implementing and monitoring agreed catalog fixes, dispute defense, and monthly rolling roadmaps.
+              </p>
+
+              <div class="text-[12px] text-slate-600 pt-1">
+                <span class="font-bold text-[#0B0E23]">Best for:</span> Established vendors with active 1P/3P catalogs seeking dedicated operational acceleration.
+              </div>
+            </div>
+
+            <!-- Column 2: Scope Matrix & Deliverables (5 cols) -->
+            <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-[10px] uppercase tracking-widest font-bold text-[#FF4D1F]">
+                  OPERATIONAL SPRINT CADENCE
+                </span>
+                <span class="font-mono text-[10px] text-emerald-600 font-bold">2-WEEK SPRINTS</span>
+              </div>
+              <div class="scope-matrix-grid">
+                <div class="scope-item-bullet font-medium text-slate-800">Periodic catalog &amp; listing audits</div>
+                <div class="scope-item-bullet font-medium text-slate-800">PO fulfillment &amp; ASN compliance</div>
+                <div class="scope-item-bullet font-medium text-slate-800">Dispute &amp; deduction recovery filing</div>
+                <div class="scope-item-bullet font-medium text-slate-800">Buy box suppression defense</div>
+                <div class="scope-item-bullet font-medium text-slate-800">Monthly executive progress report</div>
+                <div class="scope-item-bullet font-medium text-slate-800">Rolling 30-day optimization roadmap</div>
+              </div>
+            </div>
+
+            <!-- Column 3: Commitment & CTA (3 cols) -->
+            <div class="lg:col-span-3 flex flex-col items-start lg:items-end justify-center space-y-4 lg:pl-4">
+              <div class="text-left lg:text-right">
+                <div class="font-mono text-[10.5px] uppercase tracking-wider text-[#FF4D1F] font-bold">CADENCE</div>
+                <div class="text-[16px] font-bold text-[#0B0E23]">Monthly Operational Pod</div>
+                <div class="text-[11.5px] text-slate-500">Dedicated veteran marketplace lead</div>
+              </div>
+
+              <div class="btn-sprinkle-wrapper w-full lg:w-auto">
+                <span class="sprinkle-drop sp-1"></span>
+                <span class="sprinkle-drop sp-2"></span>
+                <span class="sprinkle-drop sp-3"></span>
+                <span class="sprinkle-drop sp-4"></span>
+                <a href="../contact/index.html" class="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#FF4D1F] hover:bg-[#E83F12] transition-all shadow-[0_4px_16px_rgba(255,77,31,0.35)] hover:-translate-y-0.5">
+                  <span>Discuss Retainer Scope</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+
+          <!-- -------------------------------------------------- -->
+          <!-- TIER 03: ENTERPRISE OPTIMIZATION                   -->
+          <!-- -------------------------------------------------- -->
+          <div class="ledger-row grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Column 1: Identity & Nature (4 cols) -->
+            <div class="lg:col-span-4 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono text-[10.5px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-slate-900 text-white">
+                  TIER 03 // ENTERPRISE
+                </span>
+                <span class="font-mono text-[11px] text-slate-500">Multi-Fleet Custom</span>
+              </div>
+
+              <h3 class="heading-serif text-[25px] sm:text-[27px] font-normal text-[#0B0E23] leading-snug">
+                Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.15em;" class="inline-block font-normal">X</span> Enterprise Optimization
+              </h3>
+
+              <p class="text-[13.5px] text-slate-600 leading-relaxed">
+                A custom institutional program for enterprise brands requiring coordinated execution across multi-account portals, high-volume catalogs, and complex vendor negotiations.
+              </p>
+
+              <div class="text-[12px] text-slate-500 pt-1">
+                <span class="font-bold text-[#0B0E23]">Best for:</span> Multi-national marketplace vendors, conglomerates, or fleets with 500+ active ASINs.
+              </div>
+            </div>
+
+            <!-- Column 2: Scope Matrix & Deliverables (5 cols) -->
+            <div class="lg:col-span-5 bg-slate-50/80 p-5 sm:p-6 rounded-xl border border-slate-200/80">
+              <span class="font-mono text-[10px] uppercase tracking-widest font-bold text-slate-500 block mb-3">
+                ENTERPRISE GOVERNANCE &amp; CONTROLS
+              </span>
+              <div class="scope-matrix-grid">
+                <div class="scope-item-bullet">Multi-workstream coordination</div>
+                <div class="scope-item-bullet">Vendor Central Co-Op reconciliation</div>
+                <div class="scope-item-bullet">Custom deduction clawback engine</div>
+                <div class="scope-item-bullet">Quarterly executive board reviews</div>
+                <div class="scope-item-bullet">Direct escalation SLA guarantee</div>
+                <div class="scope-item-bullet">Annual Amazon terms defense</div>
+              </div>
+            </div>
+
+            <!-- Column 3: Commitment & CTA (3 cols) -->
+            <div class="lg:col-span-3 flex flex-col items-start lg:items-end justify-center space-y-4 lg:pl-4">
+              <div class="text-left lg:text-right">
+                <div class="font-mono text-[10.5px] uppercase tracking-wider text-slate-400 font-bold">GOVERNANCE</div>
+                <div class="text-[16px] font-bold text-[#0B0E23]">Custom Partnership</div>
+                <div class="text-[11.5px] text-slate-500">Dedicated pod &amp; SLA guarantee</div>
+              </div>
+
+              <a href="../contact/index.html" class="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 transition-all hover:-translate-y-0.5 shadow-xs">
+                <span>Enterprise Consultation</span>
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Ledger Footer Notes -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4 px-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
+            <span>All engagements are protected by strict non-disclosure, audit security protocols, and human verification.</span>
+          </div>
+          <div class="font-mono text-[11px] text-slate-400">
+            DATAiLLAM PRIVATE LIMITED &bull; ADVISORY PROTOCOL 2026
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Hero 3D Parallax Script
+    const heroSection = document.getElementById('service-hero-stage');
+    const heroCarrier = document.getElementById('service-carousel-carrier');
+
+    if (heroSection && heroCarrier && window.innerWidth >= 640) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        heroCarrier.style.transform = `rotate(${-11 + x * 3}deg) skewX(${3.5 - y * 2}deg) rotateX(${10 - y * 4}deg) translateY(${y * 12}px)`;
+      });
+      heroSection.addEventListener('mouseleave', () => {
+        heroCarrier.style.transform = 'rotate(-11deg) skewX(3.5deg) rotateX(10deg) translateY(0px)';
+      });
+    }
+  </script>
+
+</body>
+</html>
+

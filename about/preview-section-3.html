@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: About Section 3 — 3 Ideas | CommerceX by DATAiLLAM</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vesper+Libre:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom About CSS -->
+  <link rel="stylesheet" href="about.css">
+
+  <style>
+    /* Idea 1: Sweeping Editorial Shape (Zero Cards) */
+    .idea1-canvas {
+      position: relative;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .idea1-dome {
+      position: absolute;
+      left: 50%;
+      bottom: -360px;
+      transform: translateX(-50%);
+      width: 150%;
+      min-width: 1000px;
+      height: 520px;
+      border-radius: 50% 50% 0 0;
+      background: #EFF8F6;
+      border-top: 1.5px solid #D1FAE5;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Idea 2: 3D Browser Showcase Frame (Linear / Vercel Style) */
+    .idea2-stage {
+      perspective: 1200px;
+    }
+
+    .idea2-browser {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow:
+        0 32px 70px -18px rgba(11, 14, 35, 0.2),
+        0 6px 18px -4px rgba(11, 14, 35, 0.06);
+      transform: rotateY(-8deg) rotateX(4deg);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .idea2-browser:hover {
+      transform: rotateY(0deg) rotateX(0deg);
+    }
+
+    @media (max-width: 1023px) {
+      .idea2-browser {
+        transform: none;
+      }
+    }
+
+    /* Idea 3: Ultra-Minimal Dark Obsidian Finale Band */
+    .idea3-obsidian {
+      background: #0B0E23;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Floating Switcher Pill */
+    .preview-switcher {
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      z-index: 100;
+      background: rgba(11, 14, 35, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 5px 6px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 14px 34px -4px rgba(11, 14, 35, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+    }
+
+    @media (max-width: 640px) {
+      .preview-switcher {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        bottom: 12px;
+      }
+    }
+
+    .preview-switch-btn {
+      padding: 8px 14px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .preview-switch-btn.active {
+      background: #FF4D1F;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0B0E23] min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Floating Switcher -->
+  <div class="preview-switcher" role="navigation" aria-label="Switch Section 3 Idea">
+    <button type="button" id="sw-1" class="preview-switch-btn active" onclick="switchIdea(1)">1. Sweeping Editorial</button>
+    <button type="button" id="sw-2" class="preview-switch-btn" onclick="switchIdea(2)">2. 3D Browser Showcase</button>
+    <button type="button" id="sw-3" class="preview-switch-btn" onclick="switchIdea(3)">3. Dark Minimal Finale</button>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="fixed top-0 left-0 right-0 z-50 nav-section-two">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[80px]">
+        <a href="../index.html" class="brand-lockup group" aria-label="CommerceX Home">
+          <img src="../img/Frame 37.png" alt="CommerceX Logo" class="brand-emblem">
+          <img src="../img/without background name.png" alt="CommerceX by DATAiLLAM" class="brand-wordmark">
+        </a>
+        <nav class="hidden md:flex items-center gap-9">
+          <a href="../index.html" class="nav-link-light">Home</a>
+          <a href="index.html" class="nav-link-light active">About Us</a>
+          <a href="../service/index.html" class="nav-link-light">Services</a>
+          <a href="../contact/index.html" class="nav-link-light">Contact</a>
+        </nav>
+        <div class="hidden lg:flex items-center">
+          <a href="../contact/index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#FF4D1F]">
+            Opportunity Review
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="flex-grow pt-[80px]">
+
+    <!-- ====================================================== -->
+    <!-- IDEA 1: BOLD TYPOGRAPHIC EDITORIAL + SWEEPING SHAPE    -->
+    <!-- ====================================================== -->
+    <section id="idea-1" class="idea1-canvas py-24 sm:py-32 border-t border-slate-100">
+      <div class="idea1-dome" aria-hidden="true"></div>
+
+      <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10 space-y-7">
+        <p class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF4D1F]">
+          The Company Behind CommerceX
+        </p>
+
+        <h2 class="text-[48px] sm:text-[64px] lg:text-[74px] leading-[1.02] tracking-tight text-[#0B0E23]" style="font-family:'Vesper Libre', Georgia, serif;">
+          DATA<span style="color:#cc0000">i</span>LLAM
+        </h2>
+
+        <p class="text-[17px] sm:text-[19px] leading-[1.7] text-slate-600 max-w-xl mx-auto">
+          An India-based business development and technology venture building structured growth systems—with Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;" class="inline-block font-normal">X</span> as its marketplace intelligence arm.
+        </p>
+
+        <div class="pt-2">
+          <a href="https://www.dataillam.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#0B0E23] hover:bg-[#cc0000] transition-all shadow-[0_12px_28px_-6px_rgba(11,14,35,0.3)] hover:-translate-y-0.5">
+            <span>Visit dataillam.com</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================== -->
+    <!-- IDEA 2: SPLIT + REAL DATAiLLAM 3D BROWSER SHOWCASE     -->
+    <!-- ====================================================== -->
+    <section id="idea-2" class="hidden bg-white py-20 lg:py-28 border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+          <!-- Left: Minimal Editorial Copy (5 cols) -->
+          <div class="lg:col-span-5 space-y-6">
+            <h2 class="heading-serif text-[36px] sm:text-[46px] lg:text-[50px] font-normal leading-[1.08] tracking-tight text-[#0B0E23]">
+              The Company Behind <br>
+              <span style="font-family:'Vesper Libre', Georgia, serif;" class="font-bold">DATA<span style="color:#cc0000">i</span>LLAM</span>
+            </h2>
+
+            <p class="text-[16px] sm:text-[17px] leading-[1.7] text-slate-600">
+              <strong class="font-semibold text-[#0B0E23]" style="font-family:'Vesper Libre', Georgia, serif;">DATA<span style="color:#cc0000">i</span>LLAM Private Limited</strong> builds structured business development systems (BDaaS) for growth-stage brands—with Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;" class="inline-block font-normal">X</span> as its marketplace intelligence arm.
+            </p>
+
+            <div class="pt-1">
+              <a href="https://www.dataillam.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#cc0000] hover:bg-[#a80000] transition-all shadow-[0_10px_24px_-6px_rgba(204,0,0,0.35)]">
+                <span>Visit dataillam.com</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Real DATAiLLAM Website Inside 3D Browser Window (7 cols) -->
+          <div class="lg:col-span-7 idea2-stage">
+            <a href="https://www.dataillam.com/" target="_blank" rel="noopener noreferrer" class="block idea2-browser group" aria-label="Open DATAiLLAM Website">
+              <!-- Clean Browser Chrome Bar -->
+              <div class="bg-[#0B0E23] px-4 py-3 flex items-center justify-between border-b border-slate-800">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF4D1F]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#03C988]"></span>
+                </div>
+                <span class="font-mono text-[10.5px] text-slate-300 tracking-wide">
+                  https://www.dataillam.com
+                </span>
+                <span class="font-mono text-[10px] text-slate-400 group-hover:text-white transition-colors">
+                  &#8599;
+                </span>
+              </div>
+
+              <!-- Real DATAiLLAM Visual -->
+              <img
+                src="../img/dataillam-bdaas.jpg"
+                alt="DATAiLLAM BDaaS Official Website Preview"
+                class="w-full h-auto block object-cover"
+              >
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================== -->
+    <!-- IDEA 3: ULTRA-MINIMAL DARK OBSIDIAN FINALE BAND        -->
+    <!-- ====================================================== -->
+    <section id="idea-3" class="hidden idea3-obsidian py-28 sm:py-36">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[320px] bg-[#cc0000]/15 rounded-full blur-[120px]"></div>
+      </div>
+
+      <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10 space-y-7">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 block">
+          Parent Venture
+        </span>
+
+        <h2 class="heading-serif text-[40px] sm:text-[54px] lg:text-[62px] font-normal leading-[1.08] tracking-tight text-white">
+          The Company Behind <br>
+          <span style="font-family:'Vesper Libre', Georgia, serif;" class="font-bold">DATA<span style="color:#ff4d1f">i</span>LLAM</span>
+        </h2>
+
+        <p class="text-[16px] sm:text-[18px] leading-[1.7] text-slate-300 max-w-xl mx-auto">
+          Building structured business development systems for growth-stage startups and modern global brands.
+        </p>
+
+        <div class="pt-3">
+          <a href="https://www.dataillam.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wider text-[#0B0E23] bg-white hover:bg-[#FF4D1F] hover:text-white transition-all shadow-[0_14px_34px_-8px_rgba(255,255,255,0.22)]">
+            <span>Explore dataillam.com</span>
+            <span>&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function switchIdea(num) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`idea-${n}`).classList.toggle('hidden', n !== num);
+        document.getElementById(`sw-${n}`).classList.toggle('active', n === num);
+      });
+    }
+  </script>
+</body>
+</html>

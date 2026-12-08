@@ -1,0 +1,1166 @@
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vesper+Libre:wght@400;700&display=swap');
+
+:root {
+  --indigo-night: #0B0E23;
+  --cyber-coral: #FF4D1F;
+  --prosperity-green: #03C988;
+  --minty-sage: #EFF8F6;
+  --off-white: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--off-white);
+  color: var(--indigo-night);
+  overflow-x: hidden;
+}
+
+/* ——— Typography ——— */
+.heading-serif {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.font-vesper {
+  font-family: 'Vesper Libre', Georgia, serif;
+}
+
+/* ——— Brand Lockup (Logo Emblem + Wordmark Image) ——— */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0px;
+  text-decoration: none;
+}
+
+.brand-emblem {
+  height: 76px;
+  width: 76px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-right: -8px;
+  transition: transform 0.25s ease;
+}
+
+.brand-wordmark {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+  display: block;
+}
+
+.brand-lockup:hover .brand-emblem {
+  transform: scale(1.05);
+}
+
+.brand-lockup:hover .brand-wordmark {
+  transform: scale(1.02);
+}
+
+@media (max-width: 480px) {
+  .brand-emblem {
+    height: 62px;
+    width: 62px;
+    margin-right: -6px;
+  }
+  .brand-wordmark {
+    height: 28px;
+  }
+}
+
+@media (min-width: 640px) {
+  .brand-emblem {
+    height: 84px;
+    width: 84px;
+    margin-right: -8px;
+  }
+  .brand-wordmark {
+    height: 38px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .brand-emblem {
+    height: 88px;
+    width: 88px;
+    margin-right: -8px;
+  }
+  .brand-wordmark {
+    height: 42px;
+  }
+}
+
+.label-caps {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ——— Navigation Bar (Matching Home Page: Section 2 Background Color / Off-White #FFFFFF) ——— */
+.nav-section-two {
+  background-color: var(--off-white);
+  border-bottom: 1px solid #E2E8F0;
+  box-shadow: 0 2px 14px rgba(11, 14, 35, 0.05);
+  transition: all 0.3s ease;
+}
+
+.nav-section-two.scrolled {
+  box-shadow: 0 6px 20px rgba(11, 14, 35, 0.08);
+}
+
+.nav-link-light {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+  position: relative;
+  padding: 6px 0;
+}
+
+.nav-link-light:hover {
+  color: var(--indigo-night);
+}
+
+.nav-link-light.active {
+  color: var(--indigo-night);
+  font-weight: 700;
+}
+
+.nav-link-light.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #cc0000;
+  border-radius: 2px;
+}
+
+/* ——— Section Backgrounds ——— */
+.section-hero,
+.section-hero-dark {
+  background-color: var(--indigo-night);
+  background-image: 
+    radial-gradient(circle at 85% 20%, rgba(3, 201, 136, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(255, 77, 31, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(11, 14, 35, 1) 0%, rgba(7, 9, 23, 1) 100%);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-hero::before,
+.section-hero-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.8) 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.8) 0%, transparent 75%);
+  pointer-events: none;
+}
+
+.section-hero-white {
+  background-color: var(--off-white);
+  color: var(--indigo-night);
+  position: relative;
+}
+
+.section-purpose-white {
+  background-color: var(--off-white);
+  color: var(--indigo-night);
+}
+
+.section-values-mint {
+  background-color: var(--minty-sage);
+  color: var(--indigo-night);
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.section-purpose-mint {
+  background-color: var(--minty-sage);
+  color: var(--indigo-night);
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.section-values-white {
+  background-color: var(--off-white);
+  color: var(--indigo-night);
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.footer-slate {
+  background: #F8FAFC;
+  color: #0F172A;
+  border-top: 1px solid #E2E8F0;
+}
+
+/* ——— Buttons ——— */
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-glass:hover {
+  background: rgba(3, 201, 136, 0.12);
+  border-color: var(--prosperity-green);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(3, 201, 136, 0.2);
+}
+
+/* ——— Buttons ——— */
+.btn-coral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  background: var(--cyber-coral);
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(255, 77, 31, 0.3);
+  cursor: pointer;
+}
+
+.btn-coral:hover {
+  background: #E83F12;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(255, 77, 31, 0.45);
+  color: #FFFFFF;
+}
+
+.btn-crimson {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 30px;
+  background: var(--cyber-coral);
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(255, 77, 31, 0.28);
+}
+
+.btn-crimson:hover {
+  background: #E83F12;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(255, 77, 31, 0.42);
+}
+
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  background: #FFFFFF;
+  color: var(--indigo-night);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 1px 2px rgba(11, 14, 35, 0.04);
+}
+
+.btn-outline-dark:hover {
+  border-color: var(--indigo-night);
+  background: var(--indigo-night);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(11, 14, 35, 0.15);
+}
+
+/* ——— Accent Bars & Badges ——— */
+.accent-line-coral {
+  width: 44px;
+  height: 3px;
+  background: var(--cyber-coral);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.accent-bar {
+  width: 44px;
+  height: 3px;
+  background: var(--cyber-coral);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ——— About Feature Cards & Architecture Panel ——— */
+.about-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(11, 14, 35, 0.08);
+  border-radius: 18px;
+  padding: 30px 28px;
+  box-shadow: 0 10px 30px -5px rgba(11, 14, 35, 0.06), 0 2px 6px rgba(11, 14, 35, 0.02);
+  transition: all 0.3s ease;
+}
+
+.about-card:hover {
+  border-color: rgba(3, 201, 136, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -10px rgba(11, 14, 35, 0.1), 0 0 20px rgba(3, 201, 136, 0.12);
+}
+
+.about-card-dark {
+  background: linear-gradient(145deg, #131738 0%, #0c0f27 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 30px 28px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8),
+              0 0 35px rgba(3, 201, 136, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.about-card-dark:hover {
+  transform: translateY(-4px);
+  border-color: rgba(3, 201, 136, 0.4);
+  box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.9),
+              0 0 45px rgba(3, 201, 136, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ——— Bento Grid Cards (Vision, Mission & Values) ——— */
+.bento-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(11, 14, 35, 0.08);
+  border-radius: 18px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px -2px rgba(11, 14, 35, 0.04), 0 1px 3px rgba(11, 14, 35, 0.02);
+}
+
+.bento-card:hover {
+  border-color: rgba(3, 201, 136, 0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -8px rgba(11, 14, 35, 0.09), 0 0 20px rgba(3, 201, 136, 0.12);
+}
+
+.bento-card-highlight {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+  border-color: rgba(11, 14, 35, 0.12);
+}
+
+.bento-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bento-badge-coral {
+  background: rgba(255, 77, 31, 0.1);
+  color: var(--cyber-coral);
+  border: 1px solid rgba(255, 77, 31, 0.28);
+}
+
+.bento-badge-crimson {
+  background: rgba(255, 77, 31, 0.1);
+  color: var(--cyber-coral);
+  border: 1px solid rgba(255, 77, 31, 0.28);
+}
+
+.bento-badge-green {
+  background: rgba(3, 201, 136, 0.12);
+  color: var(--prosperity-green);
+  border: 1px solid rgba(3, 201, 136, 0.35);
+}
+
+.bento-badge-emerald {
+  background: rgba(3, 201, 136, 0.12);
+  color: var(--prosperity-green);
+  border: 1px solid rgba(3, 201, 136, 0.35);
+}
+
+.bento-badge-slate {
+  background: rgba(11, 14, 35, 0.05);
+  color: #475569;
+  border: 1px solid rgba(11, 14, 35, 0.1);
+}
+
+.bento-badge-indigo {
+  background: rgba(11, 14, 35, 0.06);
+  color: var(--indigo-night);
+  border: 1px solid rgba(11, 14, 35, 0.15);
+}
+
+/* ——— Scrollbar ——— */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--minty-sage); }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyber-coral); }
+
+/* ==============================================================================
+   WIDE-SCREEN RESPONSIVE SYSTEM (1440px, 1600px, 1800px, 2000px, 2560px)
+   Eliminates excessive side margins and scales typography & layouts proportionally
+   ============================================================================== */
+
+/* ——— 1. Breakpoint: 1440px (Standard WQHD / 1440x900 & 1440x953 displays) ——— */
+@media (min-width: 1440px) {
+  .max-w-6xl {
+    max-width: 1360px !important;
+  }
+
+  /* Section 1: Hero */
+  .section-hero-dark > div {
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+  }
+  .section-hero-dark h1 {
+    font-size: 66px !important;
+    line-height: 1.08 !important;
+  }
+  .section-hero-dark .max-w-2xl {
+    max-width: 740px !important;
+  }
+  .section-hero-dark .space-y-5 p {
+    font-size: 17.5px !important;
+    line-height: 1.78 !important;
+  }
+  .about-card-dark {
+    padding: 36px 32px !important;
+  }
+  .about-card-dark h4 {
+    font-size: 16.5px !important;
+  }
+  .about-card-dark p {
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+  }
+
+  /* Section 2: Vision & Mission */
+  .section-purpose-white > div {
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+  }
+  .section-purpose-white h2 {
+    font-size: 50px !important;
+    line-height: 1.12 !important;
+  }
+  .section-purpose-white .max-w-3xl {
+    max-width: 920px !important;
+  }
+  .section-purpose-white .max-w-3xl p {
+    font-size: 18px !important;
+  }
+  .section-purpose-white .bento-card {
+    padding: 38px 36px !important;
+  }
+  .section-purpose-white .bento-card h3 {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+  .section-purpose-white .bento-card p {
+    font-size: 16.5px !important;
+    line-height: 1.75 !important;
+  }
+
+  /* Section 3: Values */
+  .section-values-mint > div {
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+  }
+  .section-values-mint h2 {
+    font-size: 50px !important;
+    line-height: 1.12 !important;
+  }
+  .section-values-mint .max-w-3xl {
+    max-width: 920px !important;
+  }
+  .section-values-mint .max-w-3xl p {
+    font-size: 18px !important;
+  }
+  .section-values-mint .bento-card {
+    padding: 34px 30px !important;
+  }
+  .section-values-mint .bento-card h3 {
+    font-size: 26px !important;
+  }
+  .section-values-mint .bento-card p {
+    font-size: 15.5px !important;
+  }
+
+  /* Brand Lockup */
+  .brand-emblem {
+    height: 90px !important;
+    width: 90px !important;
+  }
+  .brand-wordmark {
+    height: 44px !important;
+  }
+
+  /* Navbar */
+  .nav-link-light {
+    font-size: 14.5px !important;
+  }
+  header nav {
+    gap: 40px !important;
+  }
+
+  /* Footer */
+  .footer-slate .max-w-sm {
+    max-width: 440px !important;
+  }
+}
+
+/* ——— 2. Breakpoint: 1600px ——— */
+@media (min-width: 1600px) {
+  .max-w-6xl {
+    max-width: 1500px !important;
+  }
+
+  /* Section 1: Hero */
+  .section-hero-dark > div {
+    padding-top: 114px !important;
+    padding-bottom: 114px !important;
+  }
+  .section-hero-dark h1 {
+    font-size: 72px !important;
+    line-height: 1.08 !important;
+  }
+  .section-hero-dark .max-w-2xl {
+    max-width: 820px !important;
+  }
+  .section-hero-dark .space-y-5 p {
+    font-size: 19px !important;
+    line-height: 1.8 !important;
+  }
+  .about-card-dark {
+    padding: 40px 36px !important;
+  }
+  .about-card-dark h4 {
+    font-size: 17.5px !important;
+  }
+  .about-card-dark p {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+  }
+
+  /* Section 2: Vision & Mission */
+  .section-purpose-white > div {
+    padding-top: 120px !important;
+    padding-bottom: 120px !important;
+  }
+  .section-purpose-white h2 {
+    font-size: 56px !important;
+    line-height: 1.12 !important;
+  }
+  .section-purpose-white .max-w-3xl {
+    max-width: 1040px !important;
+  }
+  .section-purpose-white .max-w-3xl p {
+    font-size: 19.5px !important;
+  }
+  .section-purpose-white .bento-card {
+    padding: 42px 40px !important;
+  }
+  .section-purpose-white .bento-card h3 {
+    font-size: 36px !important;
+  }
+  .section-purpose-white .bento-card p {
+    font-size: 17.5px !important;
+  }
+
+  /* Section 3: Values */
+  .section-values-mint > div {
+    padding-top: 120px !important;
+    padding-bottom: 120px !important;
+  }
+  .section-values-mint h2 {
+    font-size: 56px !important;
+    line-height: 1.12 !important;
+  }
+  .section-values-mint .max-w-3xl {
+    max-width: 1040px !important;
+  }
+  .section-values-mint .max-w-3xl p {
+    font-size: 19.5px !important;
+  }
+  .section-values-mint .grid {
+    gap: 28px !important;
+  }
+  .section-values-mint .bento-card {
+    padding: 38px 34px !important;
+  }
+  .section-values-mint .bento-card h3 {
+    font-size: 28px !important;
+  }
+  .section-values-mint .bento-card p {
+    font-size: 16.5px !important;
+  }
+
+  /* Brand Lockup */
+  .brand-emblem {
+    height: 96px !important;
+    width: 96px !important;
+  }
+  .brand-wordmark {
+    height: 46px !important;
+  }
+
+  /* Navbar */
+  .nav-link-light {
+    font-size: 15.5px !important;
+  }
+  header nav {
+    gap: 46px !important;
+  }
+
+  /* Footer */
+  .footer-slate .max-w-sm {
+    max-width: 480px !important;
+  }
+}
+
+/* ——— 3. Breakpoint: 1800px ——— */
+@media (min-width: 1800px) {
+  .max-w-6xl {
+    max-width: 1680px !important;
+  }
+
+  /* Section 1: Hero */
+  .section-hero-dark > div {
+    padding-top: 130px !important;
+    padding-bottom: 130px !important;
+  }
+  .section-hero-dark h1 {
+    font-size: 80px !important;
+    line-height: 1.08 !important;
+  }
+  .section-hero-dark .max-w-2xl {
+    max-width: 920px !important;
+  }
+  .section-hero-dark .space-y-5 p {
+    font-size: 20.5px !important;
+    line-height: 1.8 !important;
+  }
+  .about-card-dark {
+    padding: 44px 40px !important;
+  }
+  .about-card-dark h4 {
+    font-size: 19px !important;
+  }
+  .about-card-dark p {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+  }
+  .btn-coral, .btn-glass {
+    padding: 17px 34px !important;
+    font-size: 14px !important;
+  }
+
+  /* Section 2: Vision & Mission */
+  .section-purpose-white > div {
+    padding-top: 135px !important;
+    padding-bottom: 135px !important;
+  }
+  .section-purpose-white h2 {
+    font-size: 62px !important;
+    line-height: 1.12 !important;
+  }
+  .section-purpose-white .max-w-3xl {
+    max-width: 1180px !important;
+  }
+  .section-purpose-white .max-w-3xl p {
+    font-size: 21px !important;
+  }
+  .section-purpose-white .grid {
+    gap: 36px !important;
+  }
+  .section-purpose-white .bento-card {
+    padding: 46px 44px !important;
+  }
+  .section-purpose-white .bento-card h3 {
+    font-size: 40px !important;
+  }
+  .section-purpose-white .bento-card p {
+    font-size: 18.5px !important;
+  }
+
+  /* Section 3: Values */
+  .section-values-mint > div {
+    padding-top: 135px !important;
+    padding-bottom: 135px !important;
+  }
+  .section-values-mint h2 {
+    font-size: 62px !important;
+    line-height: 1.12 !important;
+  }
+  .section-values-mint .max-w-3xl {
+    max-width: 1180px !important;
+  }
+  .section-values-mint .max-w-3xl p {
+    font-size: 21px !important;
+  }
+  .section-values-mint .grid {
+    gap: 32px !important;
+  }
+  .section-values-mint .bento-card {
+    padding: 42px 38px !important;
+  }
+  .section-values-mint .bento-card h3 {
+    font-size: 30px !important;
+  }
+  .section-values-mint .bento-card p {
+    font-size: 17.5px !important;
+  }
+
+  /* Common Accents */
+  .accent-bar {
+    width: 54px !important;
+    height: 4px !important;
+  }
+  .label-caps {
+    font-size: 13px !important;
+  }
+
+  /* Brand Lockup */
+  .brand-emblem {
+    height: 102px !important;
+    width: 102px !important;
+  }
+  .brand-wordmark {
+    height: 50px !important;
+  }
+
+  /* Navbar */
+  .nav-link-light {
+    font-size: 16.5px !important;
+  }
+  header nav {
+    gap: 52px !important;
+  }
+
+  /* Footer */
+  .footer-slate .max-w-sm {
+    max-width: 520px !important;
+  }
+}
+
+/* ——— 4. Breakpoint: 2000px ——— */
+@media (min-width: 2000px) {
+  .max-w-6xl {
+    max-width: 1860px !important;
+  }
+
+  /* Section 1: Hero */
+  .section-hero-dark > div {
+    padding-top: 148px !important;
+    padding-bottom: 148px !important;
+  }
+  .section-hero-dark h1 {
+    font-size: 88px !important;
+    line-height: 1.08 !important;
+  }
+  .section-hero-dark .max-w-2xl {
+    max-width: 1020px !important;
+  }
+  .section-hero-dark .space-y-5 p {
+    font-size: 22px !important;
+    line-height: 1.8 !important;
+  }
+  .about-card-dark {
+    padding: 50px 46px !important;
+  }
+  .about-card-dark h4 {
+    font-size: 21px !important;
+  }
+  .about-card-dark p {
+    font-size: 17.5px !important;
+    line-height: 1.7 !important;
+  }
+  .btn-coral, .btn-glass {
+    padding: 19px 38px !important;
+    font-size: 15px !important;
+  }
+
+  /* Section 2: Vision & Mission */
+  .section-purpose-white > div {
+    padding-top: 150px !important;
+    padding-bottom: 150px !important;
+  }
+  .section-purpose-white h2 {
+    font-size: 68px !important;
+    line-height: 1.12 !important;
+  }
+  .section-purpose-white .max-w-3xl {
+    max-width: 1300px !important;
+  }
+  .section-purpose-white .max-w-3xl p {
+    font-size: 22.5px !important;
+  }
+  .section-purpose-white .grid {
+    gap: 40px !important;
+  }
+  .section-purpose-white .bento-card {
+    padding: 50px 48px !important;
+  }
+  .section-purpose-white .bento-card h3 {
+    font-size: 44px !important;
+  }
+  .section-purpose-white .bento-card p {
+    font-size: 20px !important;
+  }
+
+  /* Section 3: Values */
+  .section-values-mint > div {
+    padding-top: 150px !important;
+    padding-bottom: 150px !important;
+  }
+  .section-values-mint h2 {
+    font-size: 68px !important;
+    line-height: 1.12 !important;
+  }
+  .section-values-mint .max-w-3xl {
+    max-width: 1300px !important;
+  }
+  .section-values-mint .max-w-3xl p {
+    font-size: 22.5px !important;
+  }
+  .section-values-mint .grid {
+    gap: 36px !important;
+  }
+  .section-values-mint .bento-card {
+    padding: 46px 42px !important;
+  }
+  .section-values-mint .bento-card h3 {
+    font-size: 32px !important;
+  }
+  .section-values-mint .bento-card p {
+    font-size: 18.5px !important;
+  }
+
+  /* Common Accents */
+  .accent-bar {
+    width: 62px !important;
+    height: 4px !important;
+  }
+  .label-caps {
+    font-size: 14px !important;
+  }
+
+  /* Brand Lockup */
+  .brand-emblem {
+    height: 110px !important;
+    width: 110px !important;
+  }
+  .brand-wordmark {
+    height: 54px !important;
+  }
+
+  /* Navbar */
+  .nav-link-light {
+    font-size: 17.5px !important;
+  }
+  header nav {
+    gap: 58px !important;
+  }
+
+  /* Footer */
+  .footer-slate .max-w-sm {
+    max-width: 580px !important;
+  }
+}
+
+/* ——— 5. Breakpoint: 2560px (4K / Ultrawide) ——— */
+@media (min-width: 2560px) {
+  .max-w-6xl {
+    max-width: 2360px !important;
+  }
+
+  /* Section 1: Hero */
+  .section-hero-dark > div {
+    padding-top: 175px !important;
+    padding-bottom: 175px !important;
+  }
+  .section-hero-dark h1 {
+    font-size: 104px !important;
+    line-height: 1.08 !important;
+  }
+  .section-hero-dark .max-w-2xl {
+    max-width: 1240px !important;
+  }
+  .section-hero-dark .space-y-5 p {
+    font-size: 25px !important;
+    line-height: 1.8 !important;
+  }
+  .about-card-dark {
+    padding: 58px 54px !important;
+  }
+  .about-card-dark h4 {
+    font-size: 24px !important;
+  }
+  .about-card-dark p {
+    font-size: 20px !important;
+    line-height: 1.7 !important;
+  }
+  .btn-coral, .btn-glass {
+    padding: 22px 44px !important;
+    font-size: 16.5px !important;
+  }
+
+  /* Section 2: Vision & Mission */
+  .section-purpose-white > div {
+    padding-top: 180px !important;
+    padding-bottom: 180px !important;
+  }
+  .section-purpose-white h2 {
+    font-size: 80px !important;
+    line-height: 1.12 !important;
+  }
+  .section-purpose-white .max-w-3xl {
+    max-width: 1540px !important;
+  }
+  .section-purpose-white .max-w-3xl p {
+    font-size: 25px !important;
+  }
+  .section-purpose-white .grid {
+    gap: 48px !important;
+  }
+  .section-purpose-white .bento-card {
+    padding: 58px 56px !important;
+  }
+  .section-purpose-white .bento-card h3 {
+    font-size: 50px !important;
+  }
+  .section-purpose-white .bento-card p {
+    font-size: 22.5px !important;
+  }
+
+  /* Section 3: Values */
+  .section-values-mint > div {
+    padding-top: 180px !important;
+    padding-bottom: 180px !important;
+  }
+  .section-values-mint h2 {
+    font-size: 80px !important;
+    line-height: 1.12 !important;
+  }
+  .section-values-mint .max-w-3xl {
+    max-width: 1540px !important;
+  }
+  .section-values-mint .max-w-3xl p {
+    font-size: 25px !important;
+  }
+  .section-values-mint .grid {
+    gap: 44px !important;
+  }
+  .section-values-mint .bento-card {
+    padding: 52px 46px !important;
+  }
+  .section-values-mint .bento-card h3 {
+    font-size: 36px !important;
+  }
+  .section-values-mint .bento-card p {
+    font-size: 21px !important;
+  }
+
+  /* Common Accents */
+  .accent-bar {
+    width: 74px !important;
+    height: 5px !important;
+  }
+  .label-caps {
+    font-size: 16px !important;
+  }
+
+  /* Brand Lockup */
+  .brand-emblem {
+    height: 124px !important;
+    width: 124px !important;
+  }
+  .brand-wordmark {
+    height: 60px !important;
+  }
+
+  /* Navbar */
+  .nav-link-light {
+    font-size: 19px !important;
+  }
+  header nav {
+    gap: 68px !important;
+  }
+
+  /* Footer */
+  .footer-slate .max-w-sm {
+    max-width: 680px !important;
+  }
+}
+
+/* ——— 3D Perspective Device Chassis (About Hero) ——— */
+.device-3d-viewport {
+  perspective: 1300px;
+  perspective-origin: 25% 50%;
+  width: 100%;
+}
+.device-3d-chassis {
+  transform: rotateY(-15deg) rotateX(4deg) rotateZ(-1deg);
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+  box-shadow: 
+    -28px 36px 70px -15px rgba(11, 14, 35, 0.20),
+    -6px 12px 24px -5px rgba(11, 14, 35, 0.10),
+    0 0 0 1px rgba(203, 213, 225, 0.8),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  border-radius: 26px;
+}
+.device-3d-viewport:hover .device-3d-chassis {
+  transform: rotateY(-8deg) rotateX(2deg) rotateZ(0deg) translateY(-6px);
+  box-shadow: 
+    -34px 46px 85px -15px rgba(11, 14, 35, 0.26),
+    -10px 18px 34px -5px rgba(11, 14, 35, 0.14),
+    0 0 0 1px rgba(3, 201, 136, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+.device-floor-shadow {
+  position: absolute;
+  bottom: -32px;
+  left: 10%;
+  right: 5%;
+  height: 38px;
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(11, 14, 35, 0.18) 0%, rgba(11, 14, 35, 0.04) 55%, transparent 75%);
+  filter: blur(10px);
+  transform: rotateY(-15deg) rotateX(75deg);
+  pointer-events: none;
+  z-index: 5;
+}
+@media (max-width: 768px) {
+  .device-3d-viewport {
+    perspective: none !important;
+    display: flex;
+    justify-content: center;
+  }
+  .device-3d-chassis {
+    transform: none !important;
+    box-shadow: 
+      0 16px 36px -8px rgba(11, 14, 35, 0.14),
+      0 0 0 1px rgba(203, 213, 225, 0.9) !important;
+    border-radius: 20px !important;
+    max-width: 100% !important;
+  }
+  .device-floor-shadow {
+    display: none !important;
+  }
+}
+
+/* Live Telemetry Pulse & Transition FX */
+.telemetry-row-transition {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+  will-change: transform;
+}
+.badge-transition {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes greenFlash {
+  0% { background-color: rgba(3, 201, 136, 0.25); }
+  100% { background-color: rgba(248, 250, 252, 0.8); }
+}
+.flash-resolved {
+  animation: greenFlash 1.4s ease-out;
+}
+
+/* ======================================================== */
+/* SECTION 3: DATAiLLAM 3D BROWSER SHOWCASE                 */
+/* ======================================================== */
+.dataillam-showcase-stage {
+  perspective: 1200px;
+}
+
+.dataillam-browser-frame {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 32px 70px -18px rgba(11, 14, 35, 0.2),
+    0 6px 18px -4px rgba(11, 14, 35, 0.06);
+  transform: rotateY(-8deg) rotateX(4deg);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.dataillam-browser-frame:hover {
+  transform: rotateY(0deg) rotateX(0deg);
+}
+
+@media (max-width: 1023px) {
+  .dataillam-browser-frame {
+    transform: none;
+  }
+}
+
+
+

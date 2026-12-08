@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | CommerceX by DATAiLLAM — Find The Next Right Move</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vesper+Libre:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../style.css">
+  
+  <style>
+    /* ======================================================== */
+    /* CLEAN EDITORIAL STUDIO: TYPOGRAPHY & ATMOSPHERE          */
+    /* ======================================================== */
+    .heading-serif {
+      font-family: 'DM Serif Display', Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .font-vesper {
+      font-family: 'Vesper Libre', Georgia, serif;
+    }
+
+    /* Ambient studio diffusion */
+    @keyframes studioBacklightPulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.08); }
+    }
+
+    .ambient-studio-haze {
+      animation: studioBacklightPulse 9s ease-in-out infinite;
+    }
+
+    /* Droplet Sprinkle Wrapper & Animations (Homepage Standard) */
+    .btn-sprinkle-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .sprinkle-drop {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #FF4D1F;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+      z-index: 10;
+    }
+
+    .btn-sprinkle-wrapper:hover .sprinkle-drop {
+      opacity: 0.85;
+    }
+
+    .btn-sprinkle-wrapper:hover .sp-1 { transform: translate(-14px, -12px) scale(1.3); }
+    .btn-sprinkle-wrapper:hover .sp-2 { transform: translate(-18px, 10px) scale(1.1); }
+    .btn-sprinkle-wrapper:hover .sp-3 { transform: translate(12px, -18px) scale(1.4); }
+    .btn-sprinkle-wrapper:hover .sp-4 { transform: translate(18px, 16px) scale(1.2); }
+    .btn-sprinkle-wrapper:hover .sp-5 { transform: translate(22px, -8px) scale(1.1); }
+    .btn-sprinkle-wrapper:hover .sp-6 { transform: translate(-8px, 18px) scale(1.2); }
+    .btn-sprinkle-wrapper:hover .sp-7 { transform: translate(0px, -20px) scale(1.3); }
+
+    .sp-1 { top: 20%; left: 10%; background: #FF4D1F; }
+    .sp-2 { bottom: 25%; left: 8%; background: #03C988; }
+    .sp-3 { top: 12%; right: 25%; background: #FF4D1F; }
+    .sp-4 { bottom: 15%; right: 12%; background: #03C988; }
+    .sp-5 { top: 35%; right: 5%; background: #FF4D1F; }
+    .sp-6 { bottom: 8%; left: 45%; background: #FF4D1F; }
+    .sp-7 { top: 8%; left: 48%; background: #03C988; }
+
+    /* Single-line button styles */
+    .btn-action-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #FF4D1F 0%, #FF3300 100%);
+      box-shadow: 0 4px 18px rgba(255, 77, 31, 0.35);
+      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+
+    .btn-action-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(255, 77, 31, 0.45);
+    }
+
+    .btn-action-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0B0E23;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 8px rgba(11, 14, 35, 0.04);
+      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+
+    .btn-action-secondary:hover {
+      border-color: #CBD5E1;
+      background: #F8FAFC;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(11, 14, 35, 0.08);
+    }
+
+    /* ======================================================== */
+    /* HERO SECTION CONTAINER: RESPONSIVE GAP TO NAVBAR         */
+    /* ======================================================== */
+    .service-hero-section {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 1.5rem; /* Tight, crisp gap to navbar */
+      padding-bottom: 2.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .service-hero-section {
+        min-height: 560px;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .service-hero-section {
+        min-height: 660px;
+        padding-top: 2.25rem;
+        padding-bottom: 3.5rem;
+      }
+    }
+
+    /* ======================================================== */
+    /* 3D TILTED CAROUSEL:                                      */
+    /* 1. HIDDEN ON MOBILE (< 640px) per user request           */
+    /* 2. PROMINENT & CRISP ON TABLET RIGHT SIDE (640px - 1023px)*/
+    /* 3. FULL-WIDTH BACKGROUND ON DESKTOP (>= 1024px)          */
+    /* ======================================================== */
+    .tilted-carousel-carrier {
+      display: none; /* Completely hidden on mobile */
+    }
+
+    /* TABLET VIEWPORT (e.g., iPad 744x1133 & 768px): Anchored & Visible on Right */
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .tilted-carousel-carrier {
+        display: grid;
+        position: absolute;
+        top: -12%;
+        right: -6%;
+        width: 54%; /* Prominently positioned on the right side */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        transform: rotate(-10deg) skewX(3.5deg) rotateX(10deg);
+        transform-origin: 50% 50%;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform;
+        z-index: 5;
+        pointer-events: none;
+        opacity: 1; /* 100% full crisp visibility */
+      }
+    }
+
+    /* DESKTOP VIEWPORT (>= 1024px): Full Width Experience */
+    @media (min-width: 1024px) {
+      .tilted-carousel-carrier {
+        display: grid;
+        position: absolute;
+        top: -22%;
+        left: -4%;
+        width: 112%;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        transform: rotate(-12deg) skewX(4deg) rotateX(10deg);
+        transform-origin: 50% 50%;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.95;
+      }
+    }
+
+    /* Infinite Marquee Columns (Non-stop) */
+    .marquee-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 1024px) {
+      .marquee-column {
+        gap: 22px;
+      }
+    }
+
+    @keyframes scrollColUpSlow {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    @keyframes scrollColDownSlow {
+      0% { transform: translateY(-50%); }
+      100% { transform: translateY(0); }
+    }
+
+    .col-up-1 {
+      animation: scrollColUpSlow 36s linear infinite !important;
+      will-change: transform;
+    }
+
+    .col-down-2 {
+      animation: scrollColDownSlow 40s linear infinite !important;
+      will-change: transform;
+    }
+
+    .col-up-3 {
+      animation: scrollColUpSlow 34s linear infinite !important;
+      will-change: transform;
+    }
+
+    .col-down-4 {
+      animation: scrollColDownSlow 38s linear infinite !important;
+      will-change: transform;
+    }
+
+    /* ======================================================== */
+    /* PROTECTIVE SCRIM OVERLAY:                                */
+    /* Protects text on the left, clear on the right for cards  */
+    /* ======================================================== */
+    .light-editorial-scrim-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 255, 255, 0.94) 42%,
+        rgba(255, 255, 255, 0.5) 68%,
+        rgba(255, 255, 255, 0.1) 88%,
+        transparent 100%
+      );
+    }
+
+    /* Card Styling: Crisp, Clear & Beautiful */
+    .service-wall-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 
+        0 14px 34px -10px rgba(11, 14, 35, 0.1),
+        0 2px 8px -1px rgba(11, 14, 35, 0.04);
+      user-select: none;
+    }
+
+    @media (min-width: 1024px) {
+      .service-wall-card {
+        border-radius: 20px;
+        padding: 20px 22px;
+        box-shadow: 
+          0 18px 42px -12px rgba(11, 14, 35, 0.12),
+          0 4px 12px -2px rgba(11, 14, 35, 0.05);
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0B0E23] min-h-screen flex flex-col font-sans antialiased overflow-x-hidden">
+
+  <!-- ======================================================== -->
+  <!-- NAVBAR: CLEAN WHITE BRAND NAVBAR                         -->
+  <!-- ======================================================== -->
+  <header class="w-full bg-white/95 backdrop-blur-md border-b border-slate-100 sticky top-0 z-50 transition-all">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[70px]">
+
+        <!-- Logo Lockup -->
+        <a href="../index.html" class="brand-lockup group" aria-label="CommerceX Home">
+          <img src="../img/Frame 37.png" alt="CommerceX Emblem" class="brand-emblem">
+          <img src="../img/without background name.png" alt="CommerceX by DATAiLLAM" class="brand-wordmark">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-9">
+          <a href="../index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">Home</a>
+          <a href="../about/index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">About Us</a>
+          <a href="index.html" class="text-sm font-semibold text-[#0B0E23] relative py-1 border-b-2 border-[#FF4D1F]">Services</a>
+          <a href="../contact/index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">Contact</a>
+        </nav>
+
+        <!-- Navbar CTA Button -->
+        <div class="hidden lg:flex items-center">
+          <a href="../contact/index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#FF4D1F] hover:bg-[#E83F12] transition-all shadow-[0_2px_12px_rgba(255,77,31,0.25)] hover:shadow-[0_4px_18px_rgba(255,77,31,0.4)] hover:-translate-y-0.5">
+            <span>Opportunity Review</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- ======================================================== -->
+    <!-- SECTION 1: SERVICES HERO                                 -->
+    <!-- Mobile: Carousel Hidden, Pure Clean Focus                -->
+    <!-- Tablet: Carousel Vivid & Anchored on Right Side          -->
+    <!-- Desktop: Full-Width 3D Carousel in Background            -->
+    <!-- ======================================================== -->
+    <section id="service-hero-stage" class="service-hero-section">
+
+      <!-- Ambient Studio Soft Diffusion Blobs -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        <div class="ambient-studio-haze absolute right-[10%] top-[8%] w-[580px] h-[500px] bg-gradient-to-tr from-[#EFF8F6] via-[#E2F3EE]/60 to-transparent rounded-full blur-3xl -z-10"></div>
+        <div class="ambient-studio-haze absolute right-[35%] bottom-[5%] w-[420px] h-[360px] bg-gradient-to-tr from-[#FF4D1F]/[0.025] to-transparent rounded-full blur-3xl -z-10"></div>
+      </div>
+
+      <!-- 1. PROTECTIVE SCRIM OVERLAY (Hidden on mobile, active on tab/desktop) -->
+      <div class="light-editorial-scrim-overlay hidden sm:block"></div>
+
+      <!-- 2. 3D CAROUSEL WALL (Hidden on mobile, vivid on tablet right, full on desktop) -->
+      <div id="service-carousel-carrier" class="tilted-carousel-carrier">
+
+        <!-- COLUMN 1: GLIDES UPWARD INFINITELY -->
+        <div class="marquee-column col-up-1">
+
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">
+                AMAZON 1P // DIRECT
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988] animate-pulse"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Purchase Order (PO) Acceptance &amp; ASN Routing
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Zero chargeback fulfillment: automatic carton ASN labeling, window compliance, and prep dispute defense.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">$48,250.00 Ingested</span>
+              <span class="text-emerald-600 font-bold">100% ASN COMPLIANT</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-[#FF4D1F] bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                BUY BOX DEFENSE
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#FF4D1F]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Buy Box Defense &amp; Hijacker Suppression
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Algorithmic repricing defense, counterfeit displacement, and rogue merchant brand registry enforcement.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">ASIN B08N5W</span>
+              <span class="text-[#FF4D1F] font-bold">99.8% BUY BOX LOCKED</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                CATALOG INTEGRITY
+              </span>
+              <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Suppressed ASIN Recovery via Flat Files
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Rapid category re-mapping, attribute resolution, and image compliance to restore inactive listings to search.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">342 ASIN Fleet</span>
+              <span class="text-emerald-600 font-bold">0 SUPPRESSIONS</span>
+            </div>
+          </div>
+
+          <!-- DUPLICATE FOR INFINITE LOOP -->
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">
+                AMAZON 1P // DIRECT
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988] animate-pulse"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Purchase Order (PO) Acceptance &amp; ASN Routing
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Zero chargeback fulfillment: automatic carton ASN labeling, window compliance, and prep dispute defense.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">$48,250.00 Ingested</span>
+              <span class="text-emerald-600 font-bold">100% ASN COMPLIANT</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-[#FF4D1F] bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                BUY BOX DEFENSE
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#FF4D1F]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Buy Box Defense &amp; Hijacker Suppression
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Algorithmic repricing defense, counterfeit displacement, and rogue merchant brand registry enforcement.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">ASIN B08N5W</span>
+              <span class="text-[#FF4D1F] font-bold">99.8% BUY BOX LOCKED</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                CATALOG INTEGRITY
+              </span>
+              <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Suppressed ASIN Recovery via Flat Files
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Rapid category re-mapping, attribute resolution, and image compliance to restore inactive listings to search.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">342 ASIN Fleet</span>
+              <span class="text-emerald-600 font-bold">0 SUPPRESSIONS</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- COLUMN 2: GLIDES DOWNWARD INFINITELY -->
+        <div class="marquee-column col-down-2">
+
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">
+                DISPUTE RECOVERY
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Shortage Reconciliations &amp; Clawback Defense
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Filing proof-of-delivery documentation to overturn unearned Amazon deductions and claw back trapped revenue.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Dispute #CB-4019</span>
+              <span class="text-emerald-600 font-bold">+$12,450 RECOVERED</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-purple-800 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+                VARIATION ARCHITECTURE
+              </span>
+              <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Parent-Child Variation Twister Consolidation
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Re-architecting fractured SKU listings under clean parent variations to aggregate review counts and boost conversion.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">12 Child SKUs Merged</span>
+              <span class="text-purple-600 font-bold">+38% CONVERSION</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card bg-[#0B0E23] text-white border-slate-700">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5 font-mono text-[9px] sm:text-[10px] font-bold text-slate-200">
+                <span class="text-[#FF4D1F]">⌜</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#03C988] animate-pulse"></span>
+                <span>TELEMETRY_ENGINE: ACTIVE</span>
+                <span class="text-[#FF4D1F]">⌟</span>
+              </div>
+              <span class="text-[8.5px] sm:text-[9px] font-mono text-emerald-400 font-bold">24/7 DISPATCH</span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-white leading-snug mb-1">
+              Dedicated Account Operations Operator
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-300 mb-2.5 leading-relaxed font-sans">
+              Every brand is assigned a veteran marketplace operator to execute ticket disputes, pricing updates, and catalog audits.
+            </p>
+            <div class="pt-2 border-t border-slate-800 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Live Human Operator</span>
+              <span class="text-[#03C988] font-bold">SLA: &lt; 2-HR RESPONSE</span>
+            </div>
+          </div>
+
+          <!-- DUPLICATE FOR INFINITE LOOP -->
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">
+                DISPUTE RECOVERY
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Shortage Reconciliations &amp; Clawback Defense
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Filing proof-of-delivery documentation to overturn unearned Amazon deductions and claw back trapped revenue.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Dispute #CB-4019</span>
+              <span class="text-emerald-600 font-bold">+$12,450 RECOVERED</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-purple-800 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+                VARIATION ARCHITECTURE
+              </span>
+              <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Parent-Child Variation Twister Consolidation
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Re-architecting fractured SKU listings under clean parent variations to aggregate review counts and boost conversion.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">12 Child SKUs Merged</span>
+              <span class="text-purple-600 font-bold">+38% CONVERSION</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card bg-[#0B0E23] text-white border-slate-700" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5 font-mono text-[9px] sm:text-[10px] font-bold text-slate-200">
+                <span class="text-[#FF4D1F]">⌜</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#03C988] animate-pulse"></span>
+                <span>TELEMETRY_ENGINE: ACTIVE</span>
+                <span class="text-[#FF4D1F]">⌟</span>
+              </div>
+              <span class="text-[8.5px] sm:text-[9px] font-mono text-emerald-400 font-bold">24/7 DISPATCH</span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-white leading-snug mb-1">
+              Dedicated Account Operations Operator
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-300 mb-2.5 leading-relaxed font-sans">
+              Every brand is assigned a veteran marketplace operator to execute ticket disputes, pricing updates, and catalog audits.
+            </p>
+            <div class="pt-2 border-t border-slate-800 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Live Human Operator</span>
+              <span class="text-[#03C988] font-bold">SLA: &lt; 2-HR RESPONSE</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- COLUMN 3: GLIDES UPWARD INFINITELY (DESKTOP) -->
+        <div class="marquee-column col-up-3 hidden lg:flex">
+
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                FBA STRANDED RE-LINK
+              </span>
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              FBA Stranded Inventory Flush &amp; Reconciliation
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Unlocking trapped warehouse units by resolving listing errors, suppressed attributes, and barcode mismatches.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">420 Units Restored</span>
+              <span class="text-emerald-600 font-bold">$19,400 PROTECTED</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                CO-OP AUDIT
+              </span>
+              <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Vendor Central Co-Op Agreement Audit
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Validating contractual trade agreements, rebates, and freight allowance percentages against Amazon deduction remittances.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Variance: 0.00%</span>
+              <span class="text-emerald-600 font-bold">RECONCILED</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">
+                RETAIL READINESS
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              100% Policy Compliance &amp; A+ Content Sync
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Full catalog compliance verification: image dimension standards, premium brand store modules, and backend search terms.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Audit Complete</span>
+              <span class="text-emerald-600 font-bold">100% RETAIL READY</span>
+            </div>
+          </div>
+
+          <!-- DUPLICATE FOR INFINITE LOOP -->
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                FBA STRANDED RE-LINK
+              </span>
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              FBA Stranded Inventory Flush &amp; Reconciliation
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Unlocking trapped warehouse units by resolving listing errors, suppressed attributes, and barcode mismatches.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">420 Units Restored</span>
+              <span class="text-emerald-600 font-bold">$19,400 PROTECTED</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                CO-OP AUDIT
+              </span>
+              <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Vendor Central Co-Op Agreement Audit
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Validating contractual trade agreements, rebates, and freight allowance percentages against Amazon deduction remittances.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Variance: 0.00%</span>
+              <span class="text-emerald-600 font-bold">RECONCILED</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">
+                RETAIL READINESS
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              100% Policy Compliance &amp; A+ Content Sync
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Full catalog compliance verification: image dimension standards, premium brand store modules, and backend search terms.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Audit Complete</span>
+              <span class="text-emerald-600 font-bold">100% RETAIL READY</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- COLUMN 4: GLIDES DOWNWARD INFINITELY (DESKTOP) -->
+        <div class="marquee-column col-down-4 hidden lg:flex">
+
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">
+                AMAZON 1P // DIRECT
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988] animate-pulse"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Direct Vendor PO &amp; Chargeback Defense
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Monitoring daily Purchase Order drops, confirming order quantities, and disputing unearned ASN barcode fees.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Vendor Central</span>
+              <span class="text-emerald-600 font-bold">ACTIVE PROTOCOL</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-[#FF4D1F] bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                BUY BOX DEFENSE
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#FF4D1F]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Rogue Merchant Counterfeit Displacement
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Brand Registry Project Zero and IP enforcement removing grey-market sellers undermining MSRP pricing.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Protection Tier</span>
+              <span class="text-[#FF4D1F] font-bold">ZERO TOLERANCE</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">
+                DISPUTE RECOVERY
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Freight &amp; Carton Shortage Auditing
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Systematic bill-of-lading matching to claw back unreceived unit claims from fulfillment center dock receipts.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Automated Auditing</span>
+              <span class="text-emerald-600 font-bold">RECLAIMED</span>
+            </div>
+          </div>
+
+          <!-- DUPLICATE FOR INFINITE LOOP -->
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">
+                AMAZON 1P // DIRECT
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988] animate-pulse"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Direct Vendor PO &amp; Chargeback Defense
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Monitoring daily Purchase Order drops, confirming order quantities, and disputing unearned ASN barcode fees.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Vendor Central</span>
+              <span class="text-emerald-600 font-bold">ACTIVE PROTOCOL</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-[#FF4D1F] bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                BUY BOX DEFENSE
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#FF4D1F]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Rogue Merchant Counterfeit Displacement
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Brand Registry Project Zero and IP enforcement removing grey-market sellers undermining MSRP pricing.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Protection Tier</span>
+              <span class="text-[#FF4D1F] font-bold">ZERO TOLERANCE</span>
+            </div>
+          </div>
+
+          <div class="service-wall-card" aria-hidden="true">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[9.5px] sm:text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">
+                DISPUTE RECOVERY
+              </span>
+              <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
+            </div>
+            <h3 class="font-bold text-[14px] sm:text-[15px] text-[#0B0E23] leading-snug mb-1">
+              Freight &amp; Carton Shortage Auditing
+            </h3>
+            <p class="text-[11px] sm:text-[12px] text-slate-500 mb-2.5 leading-relaxed">
+              Systematic bill-of-lading matching to claw back unreceived unit claims from fulfillment center dock receipts.
+            </p>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between font-mono text-[10.5px] sm:text-[11px]">
+              <span class="text-slate-400 font-semibold">Automated Auditing</span>
+              <span class="text-emerald-600 font-bold">RECLAIMED</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- 3. FOREGROUND CONTENT: CLEAN & PROPORTIONED              -->
+      <!-- ======================================================== -->
+      <div class="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-8 pointer-events-auto">
+        <div class="max-w-2xl lg:max-w-3xl space-y-5 sm:space-y-6">
+
+          <!-- Label with 44px Coral Accent Bar -->
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-[3px] bg-[#FF4D1F] rounded-sm shrink-0"></div>
+            <span class="text-[#FF4D1F] font-mono text-[11px] sm:text-[12px] font-bold tracking-widest uppercase">
+              E-COMMERCE GROWTH, WITH MORE SIGNAL
+            </span>
+          </div>
+
+          <!-- Main Heading: Solid Black (#0B0E23) matching Home & About -->
+          <h1 class="heading-serif text-[40px] sm:text-[50px] lg:text-[58px] xl:text-[62px] font-normal leading-[1.08] tracking-tight text-[#0B0E23]">
+            Find the next <br>
+            <span class="italic font-normal text-slate-600">right move.</span>
+          </h1>
+
+          <!-- Description Paragraph in DM Serif Display with Red Abril Fatface 'X' -->
+          <p class="heading-serif text-[17px] sm:text-[19px] leading-[1.65] text-slate-700 font-normal max-w-xl">
+            Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.15em;" class="inline-block font-normal">X</span> helps e-commerce marketplace vendors make sense of catalog and vendor portal complexity—then focus on the fixes and opportunities that matter.
+          </p>
+
+          <!-- Buttons: Single-Line with Droplet Sprinkles -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+            
+            <!-- Primary Coral Button with Outside Sprinkles -->
+            <div class="btn-sprinkle-wrapper w-full sm:w-auto">
+              <span class="sprinkle-drop sp-1"></span>
+              <span class="sprinkle-drop sp-2"></span>
+              <span class="sprinkle-drop sp-3"></span>
+              <span class="sprinkle-drop sp-4"></span>
+              <span class="sprinkle-drop sp-5"></span>
+              <span class="sprinkle-drop sp-6"></span>
+              <span class="sprinkle-drop sp-7"></span>
+
+              <a href="../contact/index.html" class="btn-action-primary group w-full sm:w-auto">
+                <span>Talk through your account</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Secondary Action Button -->
+            <a href="#services" class="btn-action-secondary group w-full sm:w-auto text-center justify-center">
+              <span>Explore our services</span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#FF4D1F] transition-all duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Footnote Subtext -->
+          <p class="text-[13px] text-slate-500 pt-1 tracking-wide flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-[#03C988] shrink-0"></span>
+            <span>For e-commerce marketplace vendors who want a clearer path from issue to action.</span>
+          </p>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Interactive Parallax Script (Active on Tablet & Desktop) -->
+  <script>
+    const section = document.getElementById('service-hero-stage');
+    const carrier = document.getElementById('service-carousel-carrier');
+
+    if (section && carrier && window.innerWidth >= 640) {
+      section.addEventListener('mousemove', (e) => {
+        const rect = section.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+        // Subtle fluid 3D responsive depth
+        carrier.style.transform = `rotate(${-11 + x * 3}deg) skewX(${3.5 - y * 2}deg) rotateX(${10 - y * 4}deg) translateY(${y * 12}px)`;
+      });
+
+      section.addEventListener('mouseleave', () => {
+        carrier.style.transform = 'rotate(-11deg) skewX(3.5deg) rotateX(10deg) translateY(0px)';
+      });
+    }
+  </script>
+
+</body>
+</html>

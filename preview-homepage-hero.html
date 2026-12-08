@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CommerceX — Flagship Homepage Hero Showcase</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* ======================================================== */
+    /* PATTERN 1: ORBITAL RADAR HORIZONS (PRESERVED UNTOUCHED)  */
+    /* ======================================================== */
+    @keyframes orbitRotateSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitCounterRotate {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes beaconPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .orbit-ring-outer {
+      animation: orbitRotateSlow 42s linear infinite;
+      transform-origin: 620px 380px;
+      will-change: transform;
+    }
+
+    .orbit-ring-inner {
+      animation: orbitCounterRotate 32s linear infinite;
+      transform-origin: 620px 380px;
+      will-change: transform;
+    }
+
+    .beacon-glow {
+      animation: beaconPulse 5s ease-in-out infinite;
+    }
+
+    /* ======================================================== */
+    /* PATTERN 2: ACTIVE SONAR SCANNER BEAM (PRESERVED)         */
+    /* ======================================================== */
+    @keyframes radarSweep {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes blipPing1 {
+      0%, 15% { opacity: 0; transform: scale(0.5); }
+      20% { opacity: 1; transform: scale(1.3); }
+      35%, 100% { opacity: 0.2; transform: scale(1); }
+    }
+
+    @keyframes blipPing2 {
+      0%, 45% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.4); }
+      65%, 100% { opacity: 0.25; transform: scale(1); }
+    }
+
+    @keyframes blipPing3 {
+      0%, 75% { opacity: 0; transform: scale(0.5); }
+      80% { opacity: 1; transform: scale(1.35); }
+      95%, 100% { opacity: 0.2; transform: scale(1); }
+    }
+
+    .radar-sweep-arm {
+      animation: radarSweep 9s linear infinite;
+      transform-origin: 620px 380px;
+      will-change: transform;
+    }
+
+    .radar-blip-1 { animation: blipPing1 9s ease-out infinite; }
+    .radar-blip-2 { animation: blipPing2 9s ease-out infinite; }
+    .radar-blip-3 { animation: blipPing3 9s ease-out infinite; }
+
+    /* ======================================================== */
+    /* PATTERN 3: FLUID MESH AURORA (USER CONFIRMED OK)         */
+    /* ======================================================== */
+    @keyframes auroraOrb1 {
+      0%   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.65; }
+      25%  { transform: translate(60px, -40px) scale(1.15) rotate(45deg); opacity: 0.75; }
+      50%  { transform: translate(-30px, 50px) scale(0.95) rotate(120deg); opacity: 0.55; }
+      75%  { transform: translate(40px, 20px) scale(1.1) rotate(200deg); opacity: 0.7; }
+      100% { transform: translate(0, 0) scale(1) rotate(360deg); opacity: 0.65; }
+    }
+
+    @keyframes auroraOrb2 {
+      0%   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.5; }
+      30%  { transform: translate(-50px, 30px) scale(1.2) rotate(-60deg); opacity: 0.6; }
+      60%  { transform: translate(70px, -20px) scale(0.9) rotate(-150deg); opacity: 0.45; }
+      100% { transform: translate(0, 0) scale(1) rotate(-360deg); opacity: 0.5; }
+    }
+
+    @keyframes auroraOrb3 {
+      0%   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.4; }
+      35%  { transform: translate(30px, 60px) scale(1.1) rotate(80deg); opacity: 0.55; }
+      65%  { transform: translate(-60px, -30px) scale(0.85) rotate(180deg); opacity: 0.35; }
+      100% { transform: translate(0, 0) scale(1) rotate(360deg); opacity: 0.4; }
+    }
+
+    @keyframes auroraOrb4 {
+      0%   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.35; }
+      40%  { transform: translate(-40px, -50px) scale(1.25) rotate(-90deg); opacity: 0.5; }
+      70%  { transform: translate(50px, 40px) scale(0.9) rotate(-200deg); opacity: 0.3; }
+      100% { transform: translate(0, 0) scale(1) rotate(-360deg); opacity: 0.35; }
+    }
+
+    .aurora-orb-1 { animation: auroraOrb1 18s ease-in-out infinite; will-change: transform, opacity; }
+    .aurora-orb-2 { animation: auroraOrb2 22s ease-in-out infinite; will-change: transform, opacity; }
+    .aurora-orb-3 { animation: auroraOrb3 26s ease-in-out infinite; will-change: transform, opacity; }
+    .aurora-orb-4 { animation: auroraOrb4 20s ease-in-out infinite; will-change: transform, opacity; }
+
+    /* ======================================================== */
+    /* PATTERN 5: ELEVATED CYBERNETIC 3D HORIZON (ENHANCED)     */
+    /* ======================================================== */
+    .cyber-stage-viewport {
+      perspective: 850px;
+      perspective-origin: 50% 10%;
+    }
+
+    .cyber-perspective-plane {
+      transform: rotateX(64deg) translateZ(-30px);
+      transform-origin: 50% 0%;
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(3, 201, 136, 0.32) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(3, 201, 136, 0.32) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 95% 85% at 50% 12%, black 45%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 12%, black 45%, transparent 92%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+/* ======================================================== */
+/* ILLUMINATED 3D GRID BOXES (DATA ACTIVITY MATRIX)         */
+/* ======================================================== */
+.cyber-grid-box {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 2px;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.cyber-grid-box.emerald {
+  background: rgba(3, 201, 136, 0.38);
+  border: 1px solid rgba(3, 201, 136, 0.85);
+  box-shadow: 
+    inset 0 0 12px rgba(3, 201, 136, 0.55),
+    0 0 16px rgba(3, 201, 136, 0.45);
+}
+
+.cyber-grid-box.coral {
+  background: rgba(255, 77, 31, 0.42);
+  border: 1px solid rgba(255, 77, 31, 0.88);
+  box-shadow: 
+    inset 0 0 12px rgba(255, 77, 31, 0.55),
+    0 0 16px rgba(255, 77, 31, 0.45);
+}
+
+.cyber-grid-box.sage {
+  background: rgba(226, 243, 238, 0.65);
+  border: 1px solid rgba(3, 201, 136, 0.45);
+  box-shadow: 
+    inset 0 0 10px rgba(3, 201, 136, 0.35),
+    0 0 14px rgba(226, 243, 238, 0.4);
+}
+
+@keyframes cellColorPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.cell-fade-anim {
+  animation: cellColorPulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes continuousBoxBlink {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  30%, 65% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  85% {
+    opacity: 0.08;
+    transform: scale(0.92);
+  }
+}
+
+.box-blink-1 { animation: continuousBoxBlink 3.2s ease-in-out infinite; }
+.box-blink-2 { animation: continuousBoxBlink 2.6s ease-in-out infinite 0.8s; }
+.box-blink-3 { animation: continuousBoxBlink 3.6s ease-in-out infinite 1.6s; }
+.box-blink-4 { animation: continuousBoxBlink 3s ease-in-out infinite 0.4s; }
+.box-blink-5 { animation: continuousBoxBlink 3.4s ease-in-out infinite 2.1s; }
+.box-blink-6 { animation: continuousBoxBlink 2.8s ease-in-out infinite 1.2s; }
+
+    @keyframes reticleRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .reticle-spin {
+      animation: reticleRotate 24s linear infinite;
+      transform-origin: center center;
+    }
+
+    /* Founder Horizon Backlight Sync */
+    @keyframes horizonRimPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 0.85; transform: scale(1.05); }
+    }
+
+    .cyber-rim-glow {
+      animation: horizonRimPulse 6.5s ease-in-out infinite;
+    }
+
+    /* Ambient glow gentle breathing */
+    @keyframes ambientPulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.1); }
+    }
+
+    .live-ambient-glow {
+      animation: ambientPulse 9s ease-in-out infinite;
+    }
+
+    .hero-parallax-target {
+      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: transform;
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen text-slate-800 antialiased selection:bg-[#FF4D1F] selection:text-white">
+
+  <!-- ======================================================== -->
+  <!-- INTERACTIVE CONTROLLER BAR: 5 CURATED OPTIONS            -->
+  <!-- ======================================================== -->
+  <div class="bg-slate-950 text-white px-4 lg:px-6 py-3 border-b border-slate-800 sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-center justify-between gap-3 text-xs">
+      
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#03C988] animate-pulse"></span>
+        <span class="font-bold text-white uppercase tracking-wider font-mono">Hero Visual Architectures:</span>
+        <span class="text-slate-400 hidden sm:inline">(Option 5 Elevated with 3D Tilt, Scan Pings &amp; Telemetry)</span>
+      </div>
+
+      <!-- Selector Switcher Buttons -->
+      <div class="flex items-center gap-2 bg-slate-900 p-1.5 rounded-lg border border-slate-800 flex-wrap justify-center">
+        <!-- 1: Held Favorite -->
+        <button id="btn-pattern-1" onclick="switchPattern('pattern-1')" class="px-3 py-1.5 rounded-md font-semibold font-mono text-[11px] transition-all text-slate-400 hover:text-white hover:bg-slate-800 flex items-center gap-1.5">
+          <span>★</span> 1. Orbital Radar
+        </button>
+
+        <!-- 2: Held Favorite -->
+        <button id="btn-pattern-2" onclick="switchPattern('pattern-2')" class="px-3 py-1.5 rounded-md font-semibold font-mono text-[11px] transition-all text-slate-400 hover:text-white hover:bg-slate-800 flex items-center gap-1.5">
+          <span>⚡</span> 2. Sonar Scanner
+        </button>
+
+        <!-- 3: Fluid Mesh Aurora (Confirmed OK) -->
+        <button id="btn-pattern-3" onclick="switchPattern('pattern-3')" class="px-3 py-1.5 rounded-md font-semibold font-mono text-[11px] transition-all text-slate-400 hover:text-white hover:bg-slate-800 flex items-center gap-1.5">
+          <span>🌊</span> 3. Fluid Mesh Aurora
+        </button>
+
+        <!-- 4: Interactive Neural Constellation (CANVAS) -->
+        <button id="btn-pattern-4" onclick="switchPattern('pattern-4')" class="px-3 py-1.5 rounded-md font-semibold font-mono text-[11px] transition-all text-slate-400 hover:text-white hover:bg-slate-800 flex items-center gap-1.5">
+          <span>🕸️</span> 4. Interactive Constellation
+        </button>
+
+        <!-- 5: Cybernetic 3D Horizon (ELEVATED & ACTIVE) -->
+        <button id="btn-pattern-5" onclick="switchPattern('pattern-5')" class="px-3 py-1.5 rounded-md font-semibold font-mono text-[11px] transition-all bg-[#FF4D1F] text-white shadow-sm flex items-center gap-1.5">
+          <span>🌐</span> 5. Cybernetic 3D Horizon (Elevated ★)
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- NAVBAR: ANCHORS HERO INTO FULL SITE EXPERIENCE           -->
+  <!-- ======================================================== -->
+  <header class="w-full bg-white/90 backdrop-blur-md border-b border-slate-100 sticky top-[49px] z-40 transition-all">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[76px]">
+
+        <!-- Logo Lockup -->
+        <a href="index.html" class="brand-lockup group" aria-label="CommerceX Home">
+          <img src="img/Frame 37.png" alt="CommerceX Emblem" class="brand-emblem">
+          <img src="img/without background name.png" alt="CommerceX by DATAiLLAM" class="brand-wordmark">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-9">
+          <a href="index.html" class="text-sm font-semibold text-[#0B0E23] hover:text-[#FF4D1F] transition-colors relative py-1 border-b-2 border-[#FF4D1F]">Home</a>
+          <a href="about/index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">About Us</a>
+          <a href="service/index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">Services</a>
+          <a href="contact/index.html" class="text-sm font-semibold text-slate-600 hover:text-[#0B0E23] transition-colors">Contact</a>
+        </nav>
+
+        <!-- Navbar CTA -->
+        <div class="hidden lg:flex items-center">
+          <a href="contact/index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#FF4D1F] hover:bg-[#E83F12] transition-all shadow-[0_2px_12px_rgba(255,77,31,0.25)] hover:shadow-[0_4px_18px_rgba(255,77,31,0.4)] hover:-translate-y-0.5">
+            <span>Opportunity Review</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- SECTION 1: FLAGSHIP HERO SECTION                         -->
+  <!-- ======================================================== -->
+  <section id="hero-interactive-stage" class="section-hero-light relative overflow-hidden bg-white pt-8 pb-16 lg:pt-14 lg:pb-24 min-h-[720px] flex items-center">
+
+    <!-- ======================================================== -->
+    <!-- DYNAMIC BACKGROUND BACKDROP (SWITCHABLE)                 -->
+    <!-- ======================================================== -->
+    <div id="hero-pattern-container" class="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+
+      <!-- ==================================================== -->
+      <!-- 1. ORBITAL RADAR HORIZONS (PRESERVED 100% UNTOUCHED) -->
+      <!-- ==================================================== -->
+      <div id="pattern-1-view" class="pattern-view w-full h-full hidden">
+        <svg class="absolute right-0 top-0 w-full lg:w-[68%] h-full opacity-90" viewBox="0 0 950 700" preserveAspectRatio="none" fill="none">
+          <defs>
+            <radialGradient id="radarAmbient1" cx="620px" cy="380px" r="340px" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#EFF8F6" stop-opacity="0.95"/>
+              <stop offset="60%" stop-color="#E2F3EE" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Backdrop Ambient Disc -->
+          <circle cx="620" cy="380" r="320" fill="url(#radarAmbient1)"/>
+
+          <!-- Rotating Outer Gyroscopic Ring -->
+          <g class="orbit-ring-outer">
+            <ellipse cx="620" cy="380" rx="340" ry="210" stroke="#03C988" stroke-width="1.6" stroke-opacity="0.45" stroke-dasharray="14 12"/>
+            <circle cx="280" cy="380" r="5" fill="#FF4D1F" class="beacon-glow"/>
+            <circle cx="960" cy="380" r="4" fill="#03C988"/>
+          </g>
+
+          <!-- Counter-Rotating Inner Trajectory Orbit -->
+          <g class="orbit-ring-inner">
+            <ellipse cx="620" cy="380" rx="260" ry="160" stroke="#0B0E23" stroke-width="1.2" stroke-opacity="0.2"/>
+            <ellipse cx="620" cy="380" rx="195" ry="118" stroke="#03C988" stroke-width="1.6" stroke-opacity="0.55"/>
+            <circle cx="620" cy="220" r="4.5" fill="#03C988" class="beacon-glow"/>
+            <circle cx="620" cy="540" r="3.5" fill="#FF4D1F"/>
+          </g>
+
+          <!-- Precision Radar Cross-Axes -->
+          <line x1="260" y1="380" x2="980" y2="380" stroke="#03C988" stroke-width="1" stroke-opacity="0.28" stroke-dasharray="6 8"/>
+          <line x1="620" y1="80" x2="620" y2="680" stroke="#03C988" stroke-width="1" stroke-opacity="0.28" stroke-dasharray="6 8"/>
+        </svg>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- 2. ACTIVE SONAR SCANNER BEAM (PRESERVED UNTOUCHED)   -->
+      <!-- ==================================================== -->
+      <div id="pattern-2-view" class="pattern-view w-full h-full hidden">
+        <svg class="absolute right-0 top-0 w-full lg:w-[68%] h-full opacity-90" viewBox="0 0 950 700" preserveAspectRatio="none" fill="none">
+          <defs>
+            <radialGradient id="sonarGlowBackdrop" cx="620px" cy="380px" r="350px" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#EFF8F6" stop-opacity="0.95"/>
+              <stop offset="65%" stop-color="#E2F3EE" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="sweepBeamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#03C988" stop-opacity="0.35"/>
+              <stop offset="60%" stop-color="#03C988" stop-opacity="0.08"/>
+              <stop offset="100%" stop-color="#03C988" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Ambient Radar Base -->
+          <circle cx="620" cy="380" r="330" fill="url(#sonarGlowBackdrop)"/>
+
+          <!-- Calibrated Concentric Range Horizons -->
+          <circle cx="620" cy="380" r="330" stroke="#03C988" stroke-width="1.4" stroke-opacity="0.35" stroke-dasharray="8 8"/>
+          <circle cx="620" cy="380" r="250" stroke="#03C988" stroke-width="1.2" stroke-opacity="0.3"/>
+          <circle cx="620" cy="380" r="170" stroke="#0B0E23" stroke-width="1" stroke-opacity="0.18" stroke-dasharray="4 6"/>
+          <circle cx="620" cy="380" r="90" stroke="#03C988" stroke-width="1.4" stroke-opacity="0.45"/>
+
+          <!-- Azimuth Degree Tick Marks on Outer Rim -->
+          <circle cx="620" cy="380" r="340" stroke="#03C988" stroke-width="4" stroke-opacity="0.25" stroke-dasharray="2 24"/>
+
+          <!-- Continuous Rotating Radar Scanner Beam -->
+          <g class="radar-sweep-arm">
+            <path d="M620 380 L950 380 A330 330 0 0 1 853 613 Z" fill="url(#sweepBeamGrad)"/>
+            <line x1="620" y1="380" x2="950" y2="380" stroke="#03C988" stroke-width="2.5" stroke-opacity="0.75"/>
+          </g>
+
+          <!-- Real-Time Telemetry Pings (Blips) -->
+          <g class="radar-blip-1">
+            <circle cx="780" cy="310" r="5" fill="#FF4D1F"/>
+            <circle cx="780" cy="310" r="12" stroke="#FF4D1F" stroke-width="1.5" stroke-opacity="0.6"/>
+          </g>
+          <g class="radar-blip-2">
+            <circle cx="510" cy="450" r="4.5" fill="#03C988"/>
+            <circle cx="510" cy="450" r="10" stroke="#03C988" stroke-width="1.5" stroke-opacity="0.5"/>
+          </g>
+          <g class="radar-blip-3">
+            <circle cx="690" cy="490" r="4" fill="#0B0E23"/>
+            <circle cx="690" cy="490" r="9" stroke="#03C988" stroke-width="1.2" stroke-opacity="0.4"/>
+          </g>
+
+          <!-- Calibrated Compass Crosshairs -->
+          <line x1="280" y1="380" x2="960" y2="380" stroke="#03C988" stroke-width="1" stroke-opacity="0.3"/>
+          <line x1="620" y1="40" x2="620" y2="720" stroke="#03C988" stroke-width="1" stroke-opacity="0.3"/>
+        </svg>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- 3. FLUID MESH AURORA (USER CONFIRMED OK)             -->
+      <!-- ==================================================== -->
+      <div id="pattern-3-view" class="pattern-view w-full h-full hidden">
+        <!-- Large Emerald Orb -->
+        <div class="aurora-orb-1 absolute rounded-full"
+             style="right: 8%; top: 10%; width: 420px; height: 420px;
+                    background: radial-gradient(circle at 40% 40%, #03C988 0%, rgba(3,201,136,0.3) 50%, transparent 80%);
+                    filter: blur(80px);"></div>
+
+        <!-- Coral Accent Orb -->
+        <div class="aurora-orb-2 absolute rounded-full"
+             style="right: 22%; top: 35%; width: 320px; height: 320px;
+                    background: radial-gradient(circle at 60% 50%, #FF4D1F 0%, rgba(255,77,31,0.25) 45%, transparent 75%);
+                    filter: blur(90px);"></div>
+
+        <!-- Deep Indigo Orb -->
+        <div class="aurora-orb-3 absolute rounded-full"
+             style="right: 2%; top: 45%; width: 380px; height: 380px;
+                    background: radial-gradient(circle at 50% 60%, #0B0E23 0%, rgba(11,14,35,0.15) 40%, transparent 70%);
+                    filter: blur(100px);"></div>
+
+        <!-- Soft Sage Haze -->
+        <div class="aurora-orb-4 absolute rounded-full"
+             style="right: 15%; top: 5%; width: 500px; height: 350px;
+                    background: radial-gradient(ellipse at 45% 35%, #EFF8F6 0%, rgba(226,243,238,0.5) 40%, transparent 70%);
+                    filter: blur(70px);"></div>
+
+        <div class="aurora-orb-1 absolute rounded-full"
+             style="right: 30%; top: 60%; width: 180px; height: 180px;
+                    background: radial-gradient(circle at 50% 50%, rgba(255,77,31,0.5) 0%, rgba(255,77,31,0.1) 50%, transparent 75%);
+                    filter: blur(60px); animation-delay: -8s;"></div>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- 4. INTERACTIVE NEURAL CONSTELLATION (CANVAS PHYSICS) -->
+      <!-- ==================================================== -->
+      <div id="pattern-4-view" class="pattern-view w-full h-full hidden">
+        <canvas id="telemetry-constellation-canvas" class="absolute right-0 top-0 w-full lg:w-[68%] h-full"></canvas>
+        <div class="absolute right-8 top-8 hidden sm:flex items-center gap-3 font-mono text-[10.5px] text-slate-500 bg-white/75 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-200/90 shadow-sm pointer-events-none">
+          <span class="w-2 h-2 rounded-full bg-[#03C988] animate-ping"></span>
+          <span class="text-slate-800 font-bold uppercase tracking-wider">Multi-Marketplace Mesh</span>
+          <span class="text-slate-300">/</span>
+          <span class="text-slate-600">Real-Time Sync</span>
+        </div>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- 5. CYBERNETIC PERSPECTIVE HORIZON (ELEVATED & ACTIVE)-->
+      <!-- Receding infinite wireframe horizon with scan wave   -->
+      <!-- ==================================================== -->
+      <div id="pattern-5-view" class="pattern-view w-full h-full block">
+        <div class="cyber-stage-viewport absolute right-0 top-0 w-full lg:w-[68%] h-full overflow-hidden">
+          
+          <!-- Atmospheric Horizon Haze & Vanishing Line (High up near navbar) -->
+          <div class="absolute top-[5%] left-0 right-0 h-[70px] pointer-events-none flex flex-col items-center justify-end z-0">
+            <div class="w-full h-[55px] bg-gradient-to-t from-emerald-500/15 via-[#03C988]/5 to-transparent blur-md"></div>
+            <div class="w-[90%] h-[1.5px] bg-gradient-to-r from-transparent via-[#03C988] to-transparent shadow-[0_0_14px_#03C988] opacity-80"></div>
+          </div>
+
+          <!-- Perspective Infinite Grid Plane (Extended high to eliminate white gap) -->
+          <div id="cyber-plane-target" class="cyber-perspective-plane absolute top-[2%] -bottom-[8%] left-[-20%] right-[-20%] h-[880px]">
+            
+            <!-- Curated Base Illuminated Grid Boxes (Always pulsing gracefully) -->
+            <div class="cyber-grid-box emerald box-blink-1" style="top: 176px; left: calc(50% - 88px);"></div>
+            <div class="cyber-grid-box coral box-blink-2" style="top: 264px; left: calc(50% + 132px);"></div>
+            <div class="cyber-grid-box emerald box-blink-3" style="top: 352px; left: calc(50% - 176px);"></div>
+            <div class="cyber-grid-box sage box-blink-4" style="top: 220px; left: calc(50% + 44px);"></div>
+            <div class="cyber-grid-box emerald box-blink-5" style="top: 396px; left: calc(50% + 88px);"></div>
+            <div class="cyber-grid-box coral box-blink-6" style="top: 308px; left: calc(50% - 44px);"></div>
+            <div class="cyber-grid-box emerald box-blink-2" style="top: 484px; left: calc(50% - 132px);"></div>
+            <div class="cyber-grid-box sage box-blink-4" style="top: 132px; left: calc(50% + 176px);"></div>
+
+            <!-- Container for Dynamically Spawning Random Colored Boxes (every second) -->
+            <div id="dynamic-grid-cells" class="absolute inset-0 pointer-events-none"></div>
+
+          </div>
+
+          <!-- Perspective Altitude Beacons (Vertical Laser Markers) -->
+          <div class="absolute right-[28%] top-[24%] flex flex-col items-center pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-[#FF4D1F] shadow-[0_0_10px_#FF4D1F] animate-ping"></span>
+            <span class="w-[1px] h-32 bg-gradient-to-b from-[#FF4D1F] via-[#FF4D1F]/60 to-transparent"></span>
+          </div>
+          <div class="absolute right-[48%] top-[34%] flex flex-col items-center pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-[#03C988] shadow-[0_0_10px_#03C988] animate-pulse"></span>
+            <span class="w-[1px] h-28 bg-gradient-to-b from-[#03C988] via-[#03C988]/60 to-transparent"></span>
+          </div>
+
+          <!-- Architectural Viewport Corner Reticle Brackets -->
+          <div class="absolute right-6 top-6 font-mono text-[10px] text-slate-400 font-semibold flex items-center gap-2 pointer-events-none bg-white/70 backdrop-blur-sm px-2.5 py-1 rounded border border-slate-200/80 shadow-sm">
+            <span class="text-[#03C988]">⌜</span>
+            <span>GRID_PITCH: 44px // LAT 48.2°N</span>
+            <span class="text-[#03C988]">⌝</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Universal Studio Soft Backlight -->
+    <div class="absolute right-[14%] top-[20%] w-[450px] h-[450px] bg-gradient-to-tr from-emerald-100/35 via-teal-50/25 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- ======================================================== -->
+        <!-- LEFT COLUMN: EXECUTIVE COPY (PUNCHY, PROPORTIONED, CLEAN)-->
+        <!-- ======================================================== -->
+        <div class="lg:col-span-6 space-y-7">
+
+          <!-- Architectural Live Status Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/80 shadow-sm">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#03C988] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#03C988]"></span>
+            </span>
+            <span class="text-[11.5px] font-mono font-semibold uppercase tracking-wider text-slate-700">
+              Enterprise Amazon &amp; Marketplace Intelligence
+            </span>
+          </div>
+
+          <!-- Refined, Proportioned Headline -->
+          <h1 class="heading-serif text-[34px] sm:text-[42px] lg:text-[45px] xl:text-[48px] leading-[1.12] text-[#0B0E23] tracking-tight">
+            <span>E-Commerce</span>
+            <span>Growth</span>
+            <span>Opportunities,</span>
+            <span class="italic font-normal text-slate-600 block sm:inline">
+              Identified Before Day One.
+            </span>
+          </h1>
+
+          <!-- Exactly ONE Clear, Simple Paragraph in DM Serif Display (X Preserved) -->
+          <p class="heading-serif text-[18px] sm:text-[19px] leading-[1.65] text-slate-700 font-normal max-w-[510px]">
+            Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.15em;" class="inline-block font-normal">X</span> uncovers hidden catalog gaps, operational friction, and marketplace growth opportunities—grounded in empirical data before your first conversation, without the generic sales pitch.
+          </p>
+
+          <!-- Fixed Single-Line Action Buttons with Droplet Sprinkles -->
+          <div class="flex flex-row items-center gap-4 pt-1 flex-wrap sm:flex-nowrap">
+            
+            <!-- Primary Coral Button with Outside Sprinkles -->
+            <div class="btn-sprinkle-wrapper">
+              <span class="sprinkle-drop sp-1"></span>
+              <span class="sprinkle-drop sp-2"></span>
+              <span class="sprinkle-drop sp-3"></span>
+              <span class="sprinkle-drop sp-4"></span>
+              <span class="sprinkle-drop sp-5"></span>
+              <span class="sprinkle-drop sp-6"></span>
+              <span class="sprinkle-drop sp-7"></span>
+
+              <a href="contact/index.html" class="btn-action-primary group">
+                <span>Request an Opportunity Review</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Secondary Action Button -->
+            <a href="about/index.html" class="btn-action-secondary group">
+              <span>Discover Our Approach</span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#FF4D1F] transition-all duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Executive Intelligence Proof Dock -->
+          <div class="pt-4 border-t border-slate-100 flex items-center gap-6 sm:gap-8 text-xs text-slate-600 font-medium">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#03C988]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              <span>Pre-Call Catalog Audit</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#03C988]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              <span>Zero Generic Sales Pitch</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#03C988]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              <span>Empirical Data Focus</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- RIGHT COLUMN: FOUNDER VISUAL (GROUNDED IN 3D ENVIRONMENT)-->
+        <!-- ======================================================== -->
+        <div class="lg:col-span-6 human-hero-col relative">
+
+          <div id="founder-visual-stage" class="human-visual-wrapper relative max-w-[540px] mx-auto block">
+            
+            <!-- Dynamic Respiratory Ambient Glow -->
+            <div class="ambient-light-glow live-ambient-glow"></div>
+
+            <!-- Synchronized Horizon Backlight Glow behind Founder -->
+            <div class="cyber-rim-glow absolute -inset-4 bg-gradient-to-tr from-[#03C988]/20 via-[#EFF8F6]/40 to-transparent rounded-full blur-2xl pointer-events-none -z-10"></div>
+            
+            <!-- Grounding Architectural Pedestal Shadow -->
+            <div class="grounding-shadow" style="width: 82%; height: 26px; bottom: 8px; filter: blur(12px); background: radial-gradient(ellipse 65% 50% at 50% 50%, rgba(11,14,35,0.28) 0%, rgba(11,14,35,0.06) 60%, transparent 80%);"></div>
+            
+            <!-- Founder Hero Photo (Clean, perfectly positioned & parallax-reactive) -->
+            <img 
+              id="founder-photo-target"
+              src="img/imgi_3_default.png" 
+              alt="E-Commerce Brand Founder Reviewing Marketplace Intelligence with CommerceX" 
+              class="hero-parallax-target human-img relative z-10 block w-full h-auto drop-shadow-[0_20px_35px_rgba(11,14,35,0.12)]"
+              loading="eager"
+            >
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- JAVASCRIPT: LOGIC, CANVAS SIMULATION & MOUSE PARALLAX     -->
+  <!-- ======================================================== -->
+  <script>
+    let activePattern = 'pattern-5'; // Default to Elevated Option 5
+    let canvasAnimationId = null;
+
+    function switchPattern(patternId) {
+      activePattern = patternId;
+
+      // Hide all pattern views
+      document.querySelectorAll('.pattern-view').forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('block');
+      });
+
+      // Show target view
+      const targetView = document.getElementById(patternId + '-view');
+      if (targetView) {
+        targetView.classList.remove('hidden');
+        targetView.classList.add('block');
+      }
+
+      // Reset button styles
+      const btnIds = ['pattern-1', 'pattern-2', 'pattern-3', 'pattern-4', 'pattern-5'];
+      const activeClass = 'bg-[#FF4D1F] text-white shadow-sm';
+      const inactiveClass = 'text-slate-400 hover:text-white hover:bg-slate-800';
+
+      btnIds.forEach(id => {
+        const btn = document.getElementById('btn-' + id);
+        if (btn) {
+          btn.className = 'px-3 py-1.5 rounded-md font-semibold font-mono text-[11px] transition-all flex items-center gap-1.5 ' + (id === patternId ? activeClass : inactiveClass);
+        }
+      });
+
+      // Manage Canvas Animation for Option 4
+      if (patternId === 'pattern-4') {
+        startCanvasSimulation();
+      } else {
+        stopCanvasSimulation();
+      }
+    }
+
+    // ========================================================
+    // PATTERN 4: LIVE HTML5 CANVAS TELEMETRY CONSTELLATION
+    // ========================================================
+    const canvas = document.getElementById('telemetry-constellation-canvas');
+    let ctx = null;
+    let particles = [];
+    let mouse = { x: -9999, y: -9999, radius: 130 };
+
+    function initCanvas() {
+      if (!canvas) return;
+      ctx = canvas.getContext('2d');
+      resizeCanvas();
+      createParticles();
+    }
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = (rect.width || 650) * dpr;
+      canvas.height = (rect.height || 700) * dpr;
+      if (ctx) ctx.scale(dpr, dpr);
+    }
+
+    window.addEventListener('resize', () => {
+      if (activePattern === 'pattern-4') {
+        resizeCanvas();
+      }
+    });
+
+    function createParticles() {
+      particles = [];
+      const w = canvas.getBoundingClientRect().width || 650;
+      const h = canvas.getBoundingClientRect().height || 700;
+      const count = 58;
+
+      const colors = ['#03C988', '#03C988', '#03C988', '#FF4D1F', '#0B0E23'];
+
+      for (let i = 0; i < count; i++) {
+        const isHub = i % 11 === 0;
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.75,
+          vy: (Math.random() - 0.5) * 0.75,
+          radius: isHub ? (Math.random() * 2 + 3.8) : (Math.random() * 1.5 + 2),
+          color: colors[i % colors.length],
+          isHub: isHub,
+          pulse: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function animateCanvas() {
+      if (!canvas || !ctx || activePattern !== 'pattern-4') return;
+
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw Connective Network Lasers
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 115) {
+            const opacity = (1 - dist / 115) * 0.38;
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(3, 201, 136, ${opacity})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Update & Draw Nodes
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+
+        const mdx = p.x - mouse.x;
+        const mdy = p.y - mouse.y;
+        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+
+        if (mdist < mouse.radius) {
+          const force = (mouse.radius - mdist) / mouse.radius;
+          p.x += (mdx / mdist) * force * 2.8;
+          p.y += (mdy / mdist) * force * 2.8;
+
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(255, 77, 31, ${(1 - mdist / mouse.radius) * 0.5})`;
+          ctx.lineWidth = 1.2;
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        if (p.isHub) {
+          p.pulse += 0.04;
+          const ringR = p.radius + 5 + Math.sin(p.pulse) * 4;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, ringR, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(3, 201, 136, 0.45)`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      canvasAnimationId = requestAnimationFrame(animateCanvas);
+    }
+
+    function startCanvasSimulation() {
+      if (!ctx) initCanvas();
+      if (!canvasAnimationId) {
+        canvasAnimationId = requestAnimationFrame(animateCanvas);
+      }
+    }
+
+    function stopCanvasSimulation() {
+      if (canvasAnimationId) {
+        cancelAnimationFrame(canvasAnimationId);
+        canvasAnimationId = null;
+      }
+    }
+
+    // ========================================================
+    // MOUSE TRACKING: PARALLAX & 3D CYBER HORIZON TILT
+    // ========================================================
+    const heroSection = document.getElementById('hero-interactive-stage');
+    const founderImg = document.getElementById('founder-photo-target');
+    const cyberPlane = document.getElementById('cyber-plane-target');
+
+    if (heroSection) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+        // Subtle realistic drift on founder photo
+        if (founderImg) {
+          founderImg.style.transform = `translate3d(${x * 12}px, ${y * 10}px, 0)`;
+        }
+
+        // DYNAMIC 3D PERSPECTIVE TILT ON OPTION 5 GRID PLANE
+        if (cyberPlane && activePattern === 'pattern-5' && window.innerWidth > 768) {
+          const rotX = 64 - (y * 8); // 60deg to 68deg subtle elevation tilt
+          const rotY = (x * 10);     // -5deg to +5deg subtle azimuth tilt
+          cyberPlane.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(-30px)`;
+        }
+
+        // Canvas mouse coordinates relative to canvas
+        if (canvas) {
+          const cRect = canvas.getBoundingClientRect();
+          mouse.x = e.clientX - cRect.left;
+          mouse.y = e.clientY - cRect.top;
+        }
+      });
+
+      heroSection.addEventListener('mouseleave', () => {
+        if (founderImg) founderImg.style.transform = 'translate3d(0, 0, 0)';
+        if (cyberPlane) cyberPlane.style.transform = 'rotateX(64deg) rotateY(0deg) translateZ(-30px)';
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+    }
+
+    // Dynamic Illuminated Grid Matrix (Random colored boxes every second)
+    const dynamicCellsContainer = document.getElementById('dynamic-grid-cells');
+    if (dynamicCellsContainer) {
+      const totalRows = 18;
+      const colors = ['emerald', 'emerald', 'emerald', 'coral', 'sage'];
+      
+      const spawnRandomGridBox = () => {
+        if (activePattern !== 'pattern-5') return;
+        const plane = document.getElementById('cyber-plane-target');
+        const planeWidth = plane ? plane.offsetWidth : 1200;
+        const totalCols = Math.max(Math.floor(planeWidth / 44), 20);
+        
+        const count = Math.random() > 0.45 ? 2 : 1;
+        
+        for (let i = 0; i < count; i++) {
+          const row = Math.floor(Math.random() * (totalRows - 4)) + 2;
+          const col = Math.floor(Math.random() * (totalCols - 6)) + 3;
+          
+          const box = document.createElement('div');
+          const chosenColor = colors[Math.floor(Math.random() * colors.length)];
+          box.className = `cyber-grid-box ${chosenColor} cell-fade-anim`;
+          box.style.left = `${col * 44}px`;
+          box.style.top = `${row * 44}px`;
+          
+          dynamicCellsContainer.appendChild(box);
+          
+          setTimeout(() => {
+            if (box.parentNode) {
+              box.parentNode.removeChild(box);
+            }
+          }, 2250);
+        }
+      };
+
+      setInterval(spawnRandomGridBox, 900);
+      spawnRandomGridBox();
+    }
+
+    // Initialize on load
+    initCanvas();
+  </script>
+
+</body>
+</html>
