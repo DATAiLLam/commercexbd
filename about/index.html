@@ -441,8 +441,8 @@
     </section>
 
     <!-- ===== SECTION 2: OUR PURPOSE — VISION & MISSION ===== -->
-    <section class="relative bg-[#F7F9FB] pt-14 pb-24 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 overflow-hidden text-[#0B0E23]
-      border-b border-slate-200/70">
+    <section
+      class="relative bg-[#F7F9FB] pt-14 pb-28 sm:pt-16 sm:pb-32 lg:pt-20 lg:pb-40 overflow-hidden text-[#0B0E23]">
 
       <!-- 1. Top-Right Splash Border (Fluidly scales with viewport to prevent text collision) -->
       <div
@@ -463,21 +463,22 @@
         </svg>
       </div>
 
-      <!-- 2. Bottom-Left Splash Border (Fluidly scales with viewport to prevent text collision) -->
+      <!-- 2. Bottom-Left Splash Border (Positioned above the bottom wave with clean spacing) -->
       <div
-        class="pointer-events-none absolute bottom-0 left-0 w-[clamp(80px,10.5vw,320px)] h-[clamp(74px,9.7vw,295px)] 2xl:w-[320px] 2xl:h-[295px] z-0 transition-all duration-200"
+        class="pointer-events-none absolute bottom-28 sm:bottom-32 lg:bottom-40 left-0 w-[clamp(80px,10.5vw,320px)] h-[clamp(74px,9.7vw,295px)] 2xl:w-[320px] 2xl:h-[295px] z-0 transition-all duration-200"
         aria-hidden="true">
         <svg viewBox="0 0 320 295" fill="none" class="w-full h-full overflow-visible">
           <!-- Shadow Layer -->
           <path d="M0 44 C46 36, 76 68, 86 104 C96 140, 128 138, 150 116 C172 94, 206 110, 202 142 C198 174, 224 194, 256
-            202 C288 210, 304 252, 268 278 C238 295, 168 282, 134 295 L0 295 Z" fill="#0B0E23"
+            256 268 C216 286, 150 256, 108 270 C68 284, 28 282, 0 268 Z" fill="#0B0E23"
             class="-translate-y-2.5 translate-x-2.5 opacity-15 blur-[3px]" />
           <!-- Mid-Depth Layer -->
           <path d="M0 36 C48 28, 80 62, 90 98 C100 134, 134 132, 156 110 C178 88, 214 104, 210 138 C206 172, 232 192, 264
-            200 C296 208, 312 252, 276 280 C246 295, 174 284, 140 295 L0 295 Z" fill="#0B0E23" class="opacity-20" />
+          200 C296 208, 302 250, 264 270 C222 290, 156 258, 114 274 C72 290, 30 286, 0 272 Z" fill="#0B0E23"
+          class="opacity-20" />
           <!-- Primary Layer -->
           <path
-            d="M0 58 C40 50, 68 80, 78 114 C88 148, 118 146, 138 126 C158 106, 190 120, 186 150 C182 180, 206 200, 236 208 C266 216, 282 254, 248 280 C218 295, 154 282, 122 295 L0 295 Z"
+            d="M0 58 C40 50, 68 80, 78 114 C88 148, 118 146, 138 126 C158 106, 190 120, 186 150 C182 180, 206 200, 236 208 C266 216, 272 252, 238 268 C202 284, 140 254, 98 266 C60 278, 24 276, 0 262 Z"
             fill="#0B0E23" class="drop-shadow-[0_-14px_28px_rgba(11,14,35,0.28)]" />
         </svg>
       </div>
@@ -635,10 +636,33 @@
         </div>
 
       </div>
+
+      <!-- Sweeping Bottom Organic Wave Structure (Matches Section 2 Top Wave, Transitions into Section 3) -->
+      <svg class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-24 sm:h-28 lg:h-36 z-[1]"
+        viewBox="0 0 1440 180" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="waveLightGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E2F3EE" stop-opacity="0.8" />
+            <stop offset="60%" stop-color="#D6EFE7" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#E2F3EE" stop-opacity="0.9" />
+          </linearGradient>
+        </defs>
+
+        <!-- Secondary Depth Wave (Soft Mint Sage) -->
+        <path d="M0 60 C380 150, 780 20, 1120 70 C1260 88, 1370 55, 1440 30 L1440 180 L0 180 Z"
+          fill="url(#waveLightGrad2)" />
+
+        <!-- Primary Foreground Wave (Seamless Transition into Section 3 #EFF8F6) -->
+        <path d="M0 95 C360 175, 760 45, 1120 90 C1280 108, 1380 75, 1440 50 L1440 180 L0 180 Z" fill="#EFF8F6" />
+
+        <!-- 1.5px Clean Architectural Crest Accent Line -->
+        <path d="M0 95 C360 175, 760 45, 1120 90 C1280 108, 1380 75, 1440 50" stroke="#03C988" stroke-width="1.5"
+          stroke-opacity="0.35" />
+      </svg>
     </section>
 
     <!-- ===== SECTION 3: OUR VALUES (MODERN BENTO GRID) ===== -->
-    <section class="section-values-mint">
+    <section class="section-values-mint !border-t-0">
       <div class="max-w-6xl mx-auto px-6 lg:px-8 py-20 md:py-28">
 
         <!-- Section Header -->
@@ -782,7 +806,8 @@
               </h3>
 
               <p class="text-[14px] leading-[1.7] text-slate-600 mb-5">
-                We respect applicable confidentiality, authorization, contractual, and regulatory standards to protect
+                We respect applicable confidentiality, authorization, contractual, and regulatory standards to
+                protect
                 client and marketplace data.
               </p>
             </div>
