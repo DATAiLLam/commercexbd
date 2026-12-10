@@ -1277,28 +1277,32 @@ body {
 .service-hero-section {
   position: relative;
   width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   padding-top: 6rem; /* Clears fixed navbar with tight gap */
-  padding-bottom: 2.5rem;
+  padding-bottom: 3rem;
 }
 
 @media (min-width: 640px) {
   .service-hero-section {
-    min-height: 560px;
+    min-height: 100vh;
+    min-height: 100svh;
     padding-top: 6.5rem;
-    padding-bottom: 3rem;
+    padding-bottom: 3.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .service-hero-section {
-    min-height: 660px;
+    min-height: 100vh;
+    min-height: 100svh;
     padding-top: 6.75rem;
-    padding-bottom: 3.5rem;
+    padding-bottom: 4rem;
   }
 }
 

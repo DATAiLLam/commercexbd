@@ -35,6 +35,32 @@
       z-index: 0;
     }
 
+    @keyframes coinSequentialFlip {
+      0% {
+        transform: perspective(700px) rotate(var(--coin-rot, 0deg)) rotateY(0deg) translateY(0px) scale(1);
+      }
+
+      6.5% {
+        transform: perspective(700px) rotate(var(--coin-rot, 0deg)) rotateY(180deg) translateY(-10px) scale(1.07);
+      }
+
+      13%,
+      100% {
+        transform: perspective(700px) rotate(var(--coin-rot, 0deg)) rotateY(360deg) translateY(0px) scale(1);
+      }
+    }
+
+    .floating-cart-coin {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 18px 28px rgba(11, 14, 35, 0.12));
+      transform-style: preserve-3d;
+      will-change: transform;
+      animation: coinSequentialFlip 8s ease-in-out infinite;
+      animation-delay: var(--coin-delay, 0s);
+    }
+
     /* Ultra-clean soft floating white cards (matching Image 2) */
     .cluster-card {
       background: #FFFFFF;
@@ -56,6 +82,75 @@
       box-shadow:
         0 28px 65px -12px rgba(11, 14, 35, 0.13),
         0 6px 20px -4px rgba(11, 14, 35, 0.05);
+    }
+
+    /* Diamond Cross Hub Card Wrappers (Chamfered Inner Corners facing center X Coin) */
+    .diamond-card-wrap {
+      filter: drop-shadow(0 18px 36px rgba(11, 14, 35, 0.08)) drop-shadow(0 4px 12px rgba(11, 14, 35, 0.04));
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), filter 0.32s ease;
+    }
+
+    .diamond-card-wrap:hover {
+      transform: translateY(-5px);
+      filter: drop-shadow(0 26px 48px rgba(11, 14, 35, 0.12)) drop-shadow(0 6px 16px rgba(11, 14, 35, 0.05));
+    }
+
+    .diamond-card-wrap .cluster-card {
+      box-shadow: none;
+    }
+
+    .diamond-card-wrap .cluster-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    @media (min-width: 768px) {
+      .diamond-card-top {
+        -webkit-mask-image: radial-gradient(circle 140px at 50% calc(100% + 120px), transparent 98.5%, #000 100%);
+        mask-image: radial-gradient(circle 140px at 50% calc(100% + 120px), transparent 98.5%, #000 100%);
+      }
+
+      .diamond-card-left {
+        -webkit-mask-image: radial-gradient(circle 168px at calc(100% + 148px) 50%, transparent 98.5%, #000 100%);
+        mask-image: radial-gradient(circle 168px at calc(100% + 148px) 50%, transparent 98.5%, #000 100%);
+      }
+
+      .diamond-card-right {
+        -webkit-mask-image: radial-gradient(circle 168px at -148px 50%, transparent 98.5%, #000 100%);
+        mask-image: radial-gradient(circle 168px at -148px 50%, transparent 98.5%, #000 100%);
+      }
+
+      .diamond-card-bottom {
+        -webkit-mask-image: radial-gradient(circle 140px at 50% -120px, transparent 98.5%, #000 100%);
+        mask-image: radial-gradient(circle 140px at 50% -120px, transparent 98.5%, #000 100%);
+      }
+    }
+
+    .center-coin-stage {
+      perspective: 900px;
+    }
+
+    .center-coin-flipper {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateY(0deg);
+      will-change: transform;
+    }
+
+    .center-coin-flipper.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .center-coin-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .center-coin-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
     }
 
     /* Organic Blob Badge inside each card */
@@ -464,124 +559,320 @@
     <!-- ======================================================== -->
     <!-- SECTION 2: STAGGERED 1-2-1 CLUSTER + DARK BLOBS + POP    -->
     <!-- ======================================================== -->
-    <section id="services" class="blob-solutions-section py-24 lg:py-32 border-t border-slate-100">
+    <section id="services" class="blob-solutions-section border-t border-slate-100">
 
-      <!-- DARK OBSIDIAN (#0B0E23) ORGANIC SIDE BLOBS (Exact Image 2 Placement) -->
-      <!-- Top-Left Dark Ring Accent -->
-      <svg class="side-blob-svg -top-12 -left-12 w-44 h-44 text-[#0B0E23]" viewBox="0 0 200 200" fill="none"
-        aria-hidden="true">
-        <circle cx="90" cy="90" r="68" stroke="currentColor" stroke-width="26" stroke-opacity="0.92" />
-      </svg>
+      <!-- Anchored Perimeter Stage (Keeps coins close to center content on all screen widths) -->
+      <div class="relative max-w-[1200px] mx-auto py-24 lg:py-32">
 
-      <!-- Bottom-Left Sweeping Dark Obsidian Blob + Coral Accent Dot -->
-      <svg class="side-blob-svg -bottom-10 -left-16 w-72 sm:w-96 h-72 sm:h-96 text-[#0B0E23]" viewBox="0 0 400 400"
-        fill="none" aria-hidden="true">
-        <path d="M-40 160 C 30 130, 80 185, 130 225 C 185 270, 275 235, 310 295 C 340 345, 290 420, 210 430 L -40 430 Z"
-          fill="currentColor" />
-        <circle cx="290" cy="195" r="14" fill="#FF4D1F" fill-opacity="0.92" />
-      </svg>
+        <!-- FLOATING 3D E-COMMERCE COINS (All Below Heading, Asymmetric Scatter — Zero Collision) -->
+        <!-- 1. Upper-Left (Below Heading): Shopping Cart Coin -->
+        <svg
+          class="floating-cart-coin coin-float-a top-[21%] left-4 sm:left-8 md:left-14 lg:left-20 w-[clamp(54px,6.2vw,92px)] h-auto"
+          style="--coin-rot: -24deg; --coin-delay: 0s;" viewBox="0 0 150 130" fill="none" aria-hidden="true">
+          <path d="M18 58 L28 70 A56 40 0 0 0 132 70 L142 58 Z" fill="#FF4D1F" />
+          <ellipse cx="80" cy="68" rx="58" ry="40" fill="#FF4D1F" stroke="#0B0E23" stroke-width="2.5" />
+          <ellipse cx="75" cy="56" rx="58" ry="40" fill="#FFE0D6" stroke="#0B0E23" stroke-width="2.5" />
+          <g transform="translate(47, 33) scale(1.15) skewX(-8)" stroke="#0B0E23" stroke-width="3.2"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M2 4h6l4.5 21h22l4.5-15H10.5" />
+            <circle cx="15" cy="31" r="2.6" fill="#0B0E23" stroke="none" />
+            <circle cx="32" cy="31" r="2.6" fill="#0B0E23" stroke="none" />
+          </g>
+        </svg>
 
-      <!-- Top-Right Organic Dark Obsidian Blob + Emerald Accent Dot -->
-      <svg class="side-blob-svg -top-10 -right-14 w-72 sm:w-96 h-72 sm:h-96 text-[#0B0E23]" viewBox="0 0 400 400"
-        fill="none" aria-hidden="true">
-        <path d="M430 -20 L 220 -20 C 175 25, 185 95, 235 120 C 280 142, 240 205, 295 235 C 350 265, 385 230, 430 260 Z"
-          fill="currentColor" />
-        <circle cx="215" cy="215" r="10" fill="#03C988" fill-opacity="0.92" />
-      </svg>
+        <!-- 2. Mid-Left Upper: Barcode / Scan Coin -->
+        <svg class="hidden xl:block floating-cart-coin coin-float-b top-[43%] left-1 w-[clamp(58px,5.5vw,82px)] h-auto"
+          style="--coin-rot: 18deg; --coin-delay: 1s;" viewBox="0 0 150 130" fill="none" aria-hidden="true">
+          <ellipse cx="72" cy="68" rx="54" ry="40" fill="#FF4D1F" stroke="#0B0E23" stroke-width="2.5" />
+          <ellipse cx="77" cy="57" rx="54" ry="40" fill="#FFE0D6" stroke="#0B0E23" stroke-width="2.5" />
+          <!-- Scan Frame + Laser Line -->
+          <g transform="translate(49, 34) scale(1.15) skewX(5)" stroke="#0B0E23" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round" fill="none">
+            <path
+              d="M4 12V6a2 2 0 0 1 2-2h6M32 4h6a2 2 0 0 1 2 2v6M40 28v6a2 2 0 0 1-2 2h-6M12 36H6a2 2 0 0 1-2-2v-6" />
+            <line x1="8" y1="20" x2="36" y2="20" stroke="#FF4D1F" stroke-width="3" />
+            <line x1="13" y1="12" x2="13" y2="28" stroke-width="2.4" />
+            <line x1="20" y1="12" x2="20" y2="28" stroke-width="2.4" />
+            <line x1="27" y1="12" x2="27" y2="28" stroke-width="2.4" />
+            <line x1="32" y1="12" x2="32" y2="28" stroke-width="2.4" />
+          </g>
+        </svg>
 
-      <div class="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
+        <!-- 3. Mid-Left Lower: Promo Discount Tag Coin -->
+        <svg class="hidden xl:block floating-cart-coin coin-float-a top-[69%] left-12 w-[clamp(52px,4.8vw,74px)] h-auto"
+          style="--coin-rot: -12deg; --coin-delay: 2s;" viewBox="0 0 150 130" fill="none" aria-hidden="true">
+          <ellipse cx="80" cy="67" rx="54" ry="40" fill="#FF4D1F" stroke="#0B0E23" stroke-width="2.5" />
+          <ellipse cx="74" cy="56" rx="54" ry="40" fill="#FFE0D6" stroke="#0B0E23" stroke-width="2.5" />
+          <!-- Percentage / Discount Tag -->
+          <g transform="translate(48, 34) scale(1.15) skewX(-5)" stroke="#0B0E23" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M6 18V6h12l18 18-12 12L6 18z" />
+            <circle cx="13" cy="13" r="2" fill="#0B0E23" stroke="none" />
+          </g>
+        </svg>
 
-        <!-- Centered Editorial Header (Matching Image 2) -->
-        <div class="text-center mb-14 lg:mb-16">
-          <span
-            class="inline-block px-4 py-1.5 rounded-full bg-slate-100 text-[#0B0E23] font-mono text-[10px] font-bold uppercase tracking-widest mb-4">
-            OUR SOLUTIONS
-          </span>
-          <h2
-            class="heading-serif text-[34px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.12] tracking-tight text-[#0B0E23]">
-            Focused Solutions for E-Commerce Growth
-          </h2>
-        </div>
+        <!-- 4. Bottom-Left: Payment Successful Tick Coin -->
+        <svg
+          class="floating-cart-coin coin-float-b bottom-8 left-3 sm:bottom-12 sm:left-8 md:left-12 lg:left-16 w-[clamp(74px,8.5vw,136px)] h-auto"
+          style="--coin-rot: -8deg; --coin-delay: 3s;" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+          <circle cx="80" cy="78" r="60" fill="#FF4D1F" stroke="#0B0E23" stroke-width="2.5" />
+          <circle cx="72" cy="72" r="60" fill="#FFE0D6" stroke="#0B0E23" stroke-width="2.5" />
+          <!-- Payment Verified Badge + Bold Checkmark -->
+          <g transform="translate(36, 36) scale(1.5)" stroke="#0B0E23" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round" fill="none">
+            <circle cx="24" cy="24" r="18" stroke-width="2.8" />
+            <path d="M15 24.5l6.5 6.5L34 18" stroke-width="4" />
+          </g>
+        </svg>
 
-        <!-- Exact 1 - 2 - 1 Staggered Diamond Cluster -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+        <!-- 5. Upper-Right (Below Heading): QR Code Coin -->
+        <svg
+          class="floating-cart-coin coin-float-b top-[19%] right-4 sm:right-8 md:right-12 lg:right-16 w-[clamp(58px,6.8vw,106px)] h-auto"
+          style="--coin-rot: 26deg; --coin-delay: 4s;" viewBox="0 0 150 130" fill="none" aria-hidden="true">
+          <ellipse cx="70" cy="68" rx="56" ry="42" fill="#FF4D1F" stroke="#0B0E23" stroke-width="2.5" />
+          <ellipse cx="76" cy="57" rx="56" ry="42" fill="#FFE0D6" stroke="#0B0E23" stroke-width="2.5" />
+          <!-- Crisp QR Code Matrix -->
+          <g transform="translate(50, 34) scale(1.15) skewX(6)" fill="none" stroke="#0B0E23" stroke-width="2.8"
+            stroke-linejoin="round">
+            <rect x="4" y="4" width="13" height="13" rx="2" />
+            <rect x="8.5" y="8.5" width="4" height="4" fill="#0B0E23" stroke="none" />
+            <rect x="25" y="4" width="13" height="13" rx="2" />
+            <rect x="29.5" y="8.5" width="4" height="4" fill="#0B0E23" stroke="none" />
+            <rect x="4" y="25" width="13" height="13" rx="2" />
+            <rect x="8.5" y="29.5" width="4" height="4" fill="#0B0E23" stroke="none" />
+            <rect x="25" y="25" width="5" height="5" fill="#0B0E23" stroke="none" />
+            <rect x="33" y="25" width="5" height="5" fill="#0B0E23" stroke="none" />
+            <rect x="25" y="33" width="5" height="5" fill="#0B0E23" stroke="none" />
+            <rect x="33" y="33" width="5" height="5" fill="#0B0E23" stroke="none" />
+          </g>
+        </svg>
 
-          <!-- Left Column (1 Card): Solution 1 -->
-          <div>
-            <div class="cluster-card">
-              <div>
-                <div class="card-organic-badge badge-blob-1">01</div>
-                <h3 class="text-[17px] font-bold text-[#0B0E23] mb-2 leading-snug">
-                  Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;"
-                    class="inline-block font-normal">X</span> Opportunity Audit
-                </h3>
-                <p class="text-[12.5px] text-slate-500 leading-relaxed mb-6">
-                  Understand the opportunity before committing to a larger engagement.
-                </p>
-              </div>
-              <button type="button" onclick="openSolutionPop(1)" class="animated-pop-btn pop-btn-soft">
-                <span>Inspect Scope</span>
-                <span class="btn-arrow">&rarr;</span>
-              </button>
-            </div>
+        <!-- 6. Mid-Right Upper: Analytics Growth Chart Coin -->
+        <svg
+          class="hidden xl:block floating-cart-coin coin-float-a top-[40%] right-14 w-[clamp(52px,4.8vw,74px)] h-auto"
+          style="--coin-rot: -19deg; --coin-delay: 5s;" viewBox="0 0 150 130" fill="none" aria-hidden="true">
+          <ellipse cx="80" cy="68" rx="54" ry="40" fill="#FF4D1F" stroke="#0B0E23" stroke-width="2.5" />
+          <ellipse cx="74" cy="57" rx="54" ry="40" fill="#FFE0D6" stroke="#0B0E23" stroke-width="2.5" />
+          <!-- Upward Growth Bars & Arrow -->
+          <g transform="translate(47, 33) scale(1.15) skewX(-5)" stroke="#0B0E23" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M6 34V24M16 34V18M26 34V12M36 34V6" stroke-width="3.6" />
+            <path d="M6 17L18 9L25 14L38 4" stroke="#FF4D1F" stroke-width="2.8" />
+          </g>
+        </svg>
+
+        <!-- 7. Mid-Right Lower: Package / Fulfillment Box Coin -->
+        <svg class="hidden xl:block floating-cart-coin coin-float-b top-[61%] right-0 w-[clamp(64px,6vw,92px)] h-auto"
+          style="--coin-rot: 14deg; --coin-delay: 6s;" viewBox="0 0 150 130" fill="none" aria-hidden="true">
+          <ellipse cx="70" cy="67" rx="54" ry="40" fill="#FF4D1F" stroke="#0B0E23" stroke-width="2.5" />
+          <ellipse cx="76" cy="56" rx="54" ry="40" fill="#FFE0D6" stroke="#0B0E23" stroke-width="2.5" />
+          <!-- 3D Package Cube -->
+          <g transform="translate(49, 32) scale(1.15) skewX(5)" stroke="#0B0E23" stroke-width="2.8"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M22 4L38 12v18L22 38L6 30V12L22 4z" />
+            <path d="M6 12l16 8 16-8M22 20v18" />
+            <path d="M14 8l16 8" stroke-width="2.4" />
+          </g>
+        </svg>
+
+        <!-- 8. Bottom-Right: Checkout Card Coin -->
+        <svg
+          class="floating-cart-coin coin-float-a bottom-3 right-8 sm:bottom-6 sm:right-16 md:right-24 lg:right-32 w-[clamp(62px,7vw,110px)] h-auto"
+          style="--coin-rot: 28deg; --coin-delay: 7s;" viewBox="0 0 150 140" fill="none" aria-hidden="true">
+          <ellipse cx="70" cy="76" rx="58" ry="48" fill="#FF4D1F" stroke="#0B0E23" stroke-width="2.5" />
+          <ellipse cx="78" cy="66" rx="58" ry="48" fill="#FFE0D6" stroke="#0B0E23" stroke-width="2.5" />
+          <!-- Credit Card / Checkout Icon -->
+          <g transform="translate(47, 42) scale(1.35) skewX(6)" stroke="#0B0E23" stroke-width="2.8"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <rect x="3" y="8" width="38" height="26" rx="4" />
+            <line x1="3" y1="17" x2="41" y2="17" stroke-width="3.2" />
+            <line x1="10" y1="26" x2="20" y2="26" stroke-width="2.8" />
+          </g>
+        </svg>
+
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
+
+          <!-- Centered Editorial Header (Matching Image 2) -->
+          <div class="text-center mb-14 lg:mb-16">
+            <span
+              class="inline-block px-4 py-1.5 rounded-full bg-slate-100 text-[#0B0E23] font-mono text-[10px] font-bold uppercase tracking-widest mb-4">
+              OUR SOLUTIONS
+            </span>
+            <h2
+              class="heading-serif text-[34px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.12] tracking-tight text-[#0B0E23]">
+              Focused Solutions for E-Commerce Growth
+            </h2>
           </div>
 
-          <!-- Center Column (2 Stacked Cards): Solution 2 + Diagnostic Process -->
-          <div class="space-y-6">
-            <div class="cluster-card">
-              <div>
-                <div class="card-organic-badge badge-blob-2">02</div>
-                <h3 class="text-[17px] font-bold text-[#0B0E23] mb-2 leading-snug">
-                  Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;"
-                    class="inline-block font-normal">X</span> Growth Optimization
-                </h3>
-                <p class="text-[12.5px] text-slate-500 leading-relaxed mb-6">
-                  Turn identified opportunities into practical catalog improvements.
-                </p>
+          <!-- Diamond Cross Hub + Center 3D X Coin (Zero Collision, Circular Ring Frame) -->
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_1.05fr_1fr] gap-5 md:gap-5 items-center max-w-[820px] mx-auto">
+
+            <!-- TOP CENTER: Solution 02 (Growth Optimization) -->
+            <div class="md:col-start-2 md:row-start-1 diamond-card-wrap relative z-10">
+              <div class="cluster-card diamond-card-top !py-7 !px-5">
+                <div>
+                  <div class="card-organic-badge badge-blob-2 !w-14 !h-12 !text-[18px] !mb-3.5">02</div>
+                  <h3 class="text-[16.5px] font-bold text-[#0B0E23] mb-2 leading-snug">
+                    Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;"
+                      class="inline-block font-normal">X</span> Growth Optimization
+                  </h3>
+                  <p class="text-[12px] text-slate-500 leading-relaxed mb-5">
+                    Turn identified opportunities into practical catalog improvements.
+                  </p>
+                </div>
+                <button type="button" onclick="openSolutionPop(2)" class="animated-pop-btn pop-btn-coral">
+                  <span>Inspect Scope</span>
+                  <span class="btn-arrow">&rarr;</span>
+                </button>
               </div>
-              <button type="button" onclick="openSolutionPop(2)" class="animated-pop-btn pop-btn-coral">
-                <span>Inspect Scope</span>
-                <span class="btn-arrow">&rarr;</span>
-              </button>
             </div>
 
-            <div class="cluster-card">
-              <div>
-                <div class="card-organic-badge badge-blob-4">24h</div>
-                <h3 class="text-[17px] font-bold text-[#0B0E23] mb-2 leading-snug">
-                  Pre-Call Account Review
-                </h3>
-                <p class="text-[12.5px] text-slate-500 leading-relaxed mb-6">
-                  Get a structured diagnostic before any ongoing commitment.
-                </p>
+            <!-- MIDDLE LEFT: Solution 01 (Opportunity Audit) -->
+            <div class="md:col-start-1 md:row-start-2 diamond-card-wrap relative z-10">
+              <div class="cluster-card diamond-card-left !py-7 !px-5">
+                <div>
+                  <div class="card-organic-badge badge-blob-1 !w-14 !h-12 !text-[18px] !mb-3.5">01</div>
+                  <h3 class="text-[16.5px] font-bold text-[#0B0E23] mb-2 leading-snug">
+                    Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;"
+                      class="inline-block font-normal">X</span> Opportunity Audit
+                  </h3>
+                  <p class="text-[12px] text-slate-500 leading-relaxed mb-5">
+                    Understand the opportunity before committing to a larger engagement.
+                  </p>
+                </div>
+                <button type="button" onclick="openSolutionPop(1)" class="animated-pop-btn pop-btn-soft">
+                  <span>Inspect Scope</span>
+                  <span class="btn-arrow">&rarr;</span>
+                </button>
               </div>
-              <a href="../contact/index.html" class="animated-pop-btn pop-btn-mint">
-                <span>Request Audit</span>
-                <span class="btn-arrow">&rarr;</span>
-              </a>
             </div>
+
+            <!-- CENTER HUB: 3D Two-Sided Coin (Shows "OUR SERVICE" First, Flips Once to CommerceX Logo & Stops) -->
+            <div
+              class="md:col-start-2 md:row-start-2 flex items-center justify-center py-4 md:py-0 relative z-20 center-coin-stage">
+              <div id="center-coin-flipper"
+                class="center-coin-flipper w-36 h-36 sm:w-40 sm:h-40 md:w-[172px] md:h-[172px]">
+
+                <!-- FRONT FACE (Initial): "OUR SERVICE" -->
+                <svg class="center-coin-face w-full h-full drop-shadow-[0_18px_28px_rgba(11,14,35,0.12)]"
+                  viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Our Service">
+                  <defs>
+                    <linearGradient id="xCoinRim" x1="25" y1="25" x2="155" y2="155" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FF9B7B" />
+                      <stop offset="50%" stop-color="#F26B43" />
+                      <stop offset="100%" stop-color="#D94826" />
+                    </linearGradient>
+                    <linearGradient id="xCoinFace" x1="30" y1="25" x2="140" y2="145" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFF2EB" />
+                      <stop offset="55%" stop-color="#FFD4BF" />
+                      <stop offset="100%" stop-color="#F7A88B" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Subtle Ambient Spark Dots -->
+                  <circle cx="28" cy="40" r="3" fill="#FFB99E" opacity="0.65" />
+                  <circle cx="150" cy="36" r="2.5" fill="#FF4D1F" opacity="0.4" />
+                  <circle cx="148" cy="142" r="3.5" fill="#FFB99E" opacity="0.6" />
+                  <circle cx="32" cy="144" r="2.2" fill="#FF4D1F" opacity="0.35" />
+
+                  <!-- 3D Extruded Back/Side Coin Thickness -->
+                  <circle cx="95" cy="95" r="64" fill="url(#xCoinRim)" stroke="#B83B1D" stroke-width="2" />
+                  <path d="M138 142 L144 147 M148 128 L154 132 M154 112 L160 115 M124 151 L129 157" stroke="#FFE3D6"
+                    stroke-width="1.5" stroke-opacity="0.55" stroke-linecap="round" />
+
+                  <!-- Front Coin Face -->
+                  <circle cx="85" cy="85" r="64" fill="url(#xCoinFace)" stroke="#C94B2B" stroke-width="2.2" />
+                  <circle cx="85" cy="85" r="52" fill="none" stroke="#E06D4D" stroke-width="2" stroke-opacity="0.65" />
+                  <circle cx="85" cy="85" r="50" fill="none" stroke="#FFFFFF" stroke-width="1.2"
+                    stroke-opacity="0.65" />
+
+                  <!-- OUR SERVICE Wordmark -->
+                  <rect x="73" y="57" width="24" height="3" rx="1.5" fill="#FF4D1F" />
+                  <text x="85" y="79" text-anchor="middle" fill="#0B0E23"
+                    font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800"
+                    letter-spacing="2.8">OUR</text>
+                  <text x="85" y="99" text-anchor="middle" fill="#0B0E23"
+                    font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800"
+                    letter-spacing="2">SERVICE</text>
+                  <rect x="73" y="109" width="24" height="3" rx="1.5" fill="#C94B2B" opacity="0.55" />
+                </svg>
+
+                <!-- BACK FACE (After Flip): CommerceX Logo -->
+                <svg
+                  class="center-coin-face center-coin-back w-full h-full drop-shadow-[0_18px_28px_rgba(11,14,35,0.12)]"
+                  viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="xCoinRimBack" x1="25" y1="25" x2="155" y2="155" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FF9B7B" />
+                      <stop offset="50%" stop-color="#F26B43" />
+                      <stop offset="100%" stop-color="#D94826" />
+                    </linearGradient>
+                    <linearGradient id="xCoinFaceBack" x1="30" y1="25" x2="140" y2="145" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFF2EB" />
+                      <stop offset="55%" stop-color="#FFD4BF" />
+                      <stop offset="100%" stop-color="#F7A88B" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- 3D Extruded Back/Side Coin Thickness -->
+                  <circle cx="95" cy="95" r="64" fill="url(#xCoinRimBack)" stroke="#B83B1D" stroke-width="2" />
+                  <path d="M138 142 L144 147 M148 128 L154 132 M154 112 L160 115 M124 151 L129 157" stroke="#FFE3D6"
+                    stroke-width="1.5" stroke-opacity="0.55" stroke-linecap="round" />
+
+                  <!-- Back Coin Face -->
+                  <circle cx="85" cy="85" r="64" fill="url(#xCoinFaceBack)" stroke="#C94B2B" stroke-width="2.2" />
+                  <circle cx="85" cy="85" r="52" fill="none" stroke="#E06D4D" stroke-width="2" stroke-opacity="0.65" />
+                  <circle cx="85" cy="85" r="50" fill="none" stroke="#FFFFFF" stroke-width="1.2"
+                    stroke-opacity="0.65" />
+
+                  <!-- CommerceX Brand Logo Emblem -->
+                  <image href="../img/Frame 37.png" x="43" y="43" width="84" height="84"
+                    preserveAspectRatio="xMidYMid meet" />
+                </svg>
+
+              </div>
+            </div>
+
+            <!-- MIDDLE RIGHT: Solution 03 (Enterprise) -->
+            <div class="md:col-start-3 md:row-start-2 diamond-card-wrap relative z-10">
+              <div class="cluster-card diamond-card-right !py-7 !px-5">
+                <div>
+                  <div class="card-organic-badge badge-blob-3 !w-14 !h-12 !text-[18px] !mb-3.5">03</div>
+                  <h3 class="text-[16.5px] font-bold text-[#0B0E23] mb-2 leading-snug">
+                    Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;"
+                      class="inline-block font-normal">X</span> Enterprise
+                  </h3>
+                  <p class="text-[12px] text-slate-500 leading-relaxed mb-5">
+                    Broader optimization across larger catalogs and multiple workstreams.
+                  </p>
+                </div>
+                <button type="button" onclick="openSolutionPop(3)" class="animated-pop-btn pop-btn-obsidian">
+                  <span>Inspect Scope</span>
+                  <span class="btn-arrow">&rarr;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- BOTTOM CENTER: 24h Pre-Call Account Review -->
+            <div class="md:col-start-2 md:row-start-3 diamond-card-wrap relative z-10">
+              <div class="cluster-card diamond-card-bottom !py-7 !px-5">
+                <div>
+                  <div class="card-organic-badge badge-blob-4 !w-14 !h-12 !text-[18px] !mb-3.5">24h</div>
+                  <h3 class="text-[16.5px] font-bold text-[#0B0E23] mb-2 leading-snug">
+                    Pre-Call Account Review
+                  </h3>
+                  <p class="text-[12px] text-slate-500 leading-relaxed mb-5">
+                    Get a structured diagnostic before any ongoing commitment.
+                  </p>
+                </div>
+                <a href="../contact/index.html" class="animated-pop-btn pop-btn-mint">
+                  <span>Request Audit</span>
+                  <span class="btn-arrow">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
           </div>
-
-          <!-- Right Column (1 Card): Solution 3 -->
-          <div>
-            <div class="cluster-card">
-              <div>
-                <div class="card-organic-badge badge-blob-3">03</div>
-                <h3 class="text-[17px] font-bold text-[#0B0E23] mb-2 leading-snug">
-                  Commerce<span style="font-family:'Abril Fatface',cursive,serif; color:#cc0000; font-size:1.1em;"
-                    class="inline-block font-normal">X</span> Enterprise
-                </h3>
-                <p class="text-[12.5px] text-slate-500 leading-relaxed mb-6">
-                  Broader optimization across larger catalogs and multiple workstreams.
-                </p>
-              </div>
-              <button type="button" onclick="openSolutionPop(3)" class="animated-pop-btn pop-btn-obsidian">
-                <span>Inspect Scope</span>
-                <span class="btn-arrow">&rarr;</span>
-              </button>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
@@ -750,6 +1041,22 @@
       section.addEventListener('mouseleave', () => {
         carrier.style.transform = 'rotate(-11deg) skewX(3.5deg) rotateX(10deg) translateY(0px)';
       });
+    }
+
+    // One-time flip for Center Coin: show "OUR SERVICE" for 3.5s, then flip once to CommerceX logo and stop
+    const centerCoinFlipper = document.getElementById('center-coin-flipper');
+    if (centerCoinFlipper) {
+      const coinObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              centerCoinFlipper.classList.add('is-flipped');
+            }, 3500);
+            obs.disconnect();
+          }
+        });
+      }, { threshold: 0.4 });
+      coinObserver.observe(centerCoinFlipper);
     }
   </script>
 

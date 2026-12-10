@@ -109,7 +109,7 @@
             fill="url(#waveLightGrad1)" />
 
           <!-- Primary Foreground Wave (Seamless Transition into Section 2) -->
-          <path d="M0 95 C360 175, 760 45, 1120 90 C1280 108, 1380 75, 1440 50 L1440 180 L0 180 Z" fill="#F7F9FB" />
+          <path d="M0 95 C360 175, 760 45, 1120 90 C1280 108, 1380 75, 1440 50 L1440 180 L0 180 Z" fill="#FFFFFF" />
 
           <!-- 1.5px Clean Architectural Crest Accent Line -->
           <path d="M0 95 C360 175, 760 45, 1120 90 C1280 108, 1380 75, 1440 50" stroke="#03C988" stroke-width="1.5"
@@ -442,7 +442,7 @@
 
     <!-- ===== SECTION 2: OUR PURPOSE — VISION & MISSION ===== -->
     <section
-      class="relative bg-[#F7F9FB] pt-14 pb-28 sm:pt-16 sm:pb-32 lg:pt-20 lg:pb-40 overflow-hidden text-[#0B0E23]">
+      class="relative bg-white pt-14 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 overflow-hidden text-[#0B0E23]">
 
       <!-- 1. Top-Right Splash Border (Fluidly scales with viewport to prevent text collision) -->
       <div
@@ -463,9 +463,9 @@
         </svg>
       </div>
 
-      <!-- 2. Bottom-Left Splash Border (Positioned above the bottom wave with clean spacing) -->
+      <!-- 2. Bottom-Left Splash Border -->
       <div
-        class="pointer-events-none absolute bottom-28 sm:bottom-32 lg:bottom-40 left-0 w-[clamp(80px,10.5vw,320px)] h-[clamp(74px,9.7vw,295px)] 2xl:w-[320px] 2xl:h-[295px] z-0 transition-all duration-200"
+        class="pointer-events-none absolute bottom-6 sm:bottom-8 lg:bottom-10 left-0 w-[clamp(80px,10.5vw,320px)] h-[clamp(74px,9.7vw,295px)] 2xl:w-[320px] 2xl:h-[295px] z-0 transition-all duration-200"
         aria-hidden="true">
         <svg viewBox="0 0 320 295" fill="none" class="w-full h-full overflow-visible">
           <!-- Shadow Layer -->
@@ -636,191 +636,140 @@
         </div>
 
       </div>
+    </section>
 
-      <!-- Sweeping Bottom Organic Wave Structure (Matches Section 2 Top Wave, Transitions into Section 3) -->
-      <svg class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-24 sm:h-28 lg:h-36 z-[1]"
+    <!-- ===== SECTION 3: OUR PARENT VENTURE (DATAiLLAM BDaaS) ===== -->
+    <section class="relative overflow-hidden bg-[#F2F9F7] pt-24 sm:pt-28 lg:pt-32">
+
+      <!-- Top Transition Wave from Section 2 -->
+      <svg class="pointer-events-none absolute inset-x-0 top-0 w-full h-20 sm:h-24 lg:h-28 z-[1]"
         viewBox="0 0 1440 180" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="waveLightGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#E2F3EE" stop-opacity="0.8" />
-            <stop offset="60%" stop-color="#D6EFE7" stop-opacity="0.6" />
-            <stop offset="100%" stop-color="#E2F3EE" stop-opacity="0.9" />
-          </linearGradient>
-        </defs>
-
-        <!-- Secondary Depth Wave (Soft Mint Sage) -->
-        <path d="M0 60 C380 150, 780 20, 1120 70 C1260 88, 1370 55, 1440 30 L1440 180 L0 180 Z"
-          fill="url(#waveLightGrad2)" />
-
-        <!-- Primary Foreground Wave (Seamless Transition into Section 3 #EFF8F6) -->
-        <path d="M0 95 C360 175, 760 45, 1120 90 C1280 108, 1380 75, 1440 50 L1440 180 L0 180 Z" fill="#EFF8F6" />
-
-        <!-- 1.5px Clean Architectural Crest Accent Line -->
+        <path d="M0 0 L1440 0 L1440 50 C1380 75, 1280 108, 1120 90 C760 45, 360 175, 0 95 Z" fill="#FFFFFF" />
         <path d="M0 95 C360 175, 760 45, 1120 90 C1280 108, 1380 75, 1440 50" stroke="#03C988" stroke-width="1.5"
           stroke-opacity="0.35" />
       </svg>
-    </section>
 
-    <!-- ===== SECTION 3: OUR VALUES (MODERN BENTO GRID) ===== -->
-    <section class="section-values-mint !border-t-0">
-      <div class="max-w-6xl mx-auto px-6 lg:px-8 py-20 md:py-28">
+      <!-- Subtle Topographic Contour Lines (Bottom-Right) -->
+      <svg class="pointer-events-none absolute right-0 bottom-0 w-[520px] sm:w-[680px] h-56 opacity-60 z-0"
+        viewBox="0 0 680 240" fill="none" aria-hidden="true">
+        <path d="M40 240 C120 140, 260 190, 340 110 C420 30, 560 70, 680 20" stroke="#0B0E23" stroke-opacity="0.06" stroke-width="1.2" />
+        <path d="M90 240 C165 155, 290 200, 365 125 C440 50, 575 88, 680 45" stroke="#0B0E23" stroke-opacity="0.06" stroke-width="1.2" />
+        <path d="M140 240 C210 170, 320 210, 390 142 C460 72, 590 108, 680 72" stroke="#0B0E23" stroke-opacity="0.055" stroke-width="1.2" />
+        <path d="M195 240 C255 185, 350 220, 415 160 C480 95, 605 128, 680 100" stroke="#0B0E23" stroke-opacity="0.05" stroke-width="1.2" />
+        <path d="M255 240 C305 200, 385 228, 445 178 C505 122, 620 150, 680 130" stroke="#0B0E23" stroke-opacity="0.045" stroke-width="1.2" />
+      </svg>
 
-        <!-- Section Header -->
-        <div class="max-w-3xl mb-14" data-aos="fade-up">
-          <div class="flex items-center gap-3.5 mb-6">
-            <div class="accent-bar"></div>
-            <span class="label-caps text-[#FF4D1F]">OUR VALUES</span>
+      <!-- Band 1: Brand Header Row -->
+      <div class="border-t border-b border-[#0B0E23]/10 relative z-10">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8 py-9 sm:py-11 flex flex-col sm:flex-row sm:items-center justify-between gap-5" data-aos="fade-up">
+          <div class="relative inline-block">
+            <span class="block text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#FF4D1F] mb-2">
+              01 / PARENT VENTURE
+            </span>
+            <div class="relative inline-flex items-center">
+              <h2 class="heading-serif text-[40px] sm:text-[52px] lg:text-[58px] font-normal tracking-tight text-[#0B0E23] leading-none">
+                DATA<span class="text-[#cc0000]">i</span>LLAM
+              </h2>
+              <!-- Subtle Architectural Accent Marks -->
+              <svg class="hidden sm:block w-16 h-12 ml-3 text-slate-400/60" viewBox="0 0 64 48" fill="none" aria-hidden="true">
+                <line x1="6" y1="12" x2="14" y2="4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="14" y1="18" x2="26" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="20" y1="28" x2="32" y2="28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="46" y1="28" x2="54" y2="28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
           </div>
 
-          <h2
-            class="heading-serif text-[32px] sm:text-[40px] lg:text-[46px] font-normal leading-[1.12] tracking-tight text-[#0B0E23] mb-5">
-            The principles that guide every recommendation.
-          </h2>
-
-          <p class="text-[16px] sm:text-[17px] leading-[1.75] text-slate-600">
-            Five core operating standards that define how we analyze, prioritize, communicate, and safeguard client
-            information.
-          </p>
+          <!-- Live Ecosystem Pill -->
+          <div>
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E3F5EE] border border-[#BEEAD9] text-[10.5px] font-mono font-bold uppercase tracking-[0.14em] text-[#059669]">
+              <span class="w-2 h-2 rounded-full bg-[#03C988] animate-pulse"></span>
+              <span>LIVE ECOSYSTEM</span>
+            </span>
+          </div>
         </div>
-
-        <!-- 5-Card Asymmetric Bento Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
-
-          <!-- Value 01: Evidence Over Assumptions (Hero Bento Item - 7 cols) -->
-          <div class="lg:col-span-7 bento-card bento-card-highlight" data-aos="fade-up" data-aos-delay="0">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <span class="bento-badge bento-badge-coral">VALUE 01</span>
-                <span class="text-[11px] font-bold text-[#FF4D1F] uppercase tracking-wider">Foundational
-                  Standard</span>
-              </div>
-
-              <h3 class="heading-serif text-[24px] sm:text-[28px] font-normal text-[#0B0E23] mb-4">
-                Evidence Over Assumptions
-              </h3>
-
-              <p class="text-[15px] sm:text-[16px] leading-[1.75] text-slate-600 mb-6">
-                We seek to ground recommendations in reliable data, validate important findings, and distinguish
-                evidence from estimates.
-              </p>
-            </div>
-
-            <!-- Evidence Comparison Box -->
-            <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2">
-              <div class="flex items-center justify-between text-[11px]">
-                <span class="font-bold text-slate-400 uppercase tracking-wider">Intelligence Quality</span>
-                <span class="font-bold text-[#03C988]">100% Validated</span>
-              </div>
-              <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                <div class="bg-[#03C988] h-full rounded-full w-full"></div>
-              </div>
-              <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-                <span>✕ Subjective Guesswork</span>
-                <span class="font-semibold text-[#0B0E23]">✓ Verified Account Evidence</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Value 02: Focus Over Noise (5 cols) -->
-          <div class="lg:col-span-5 bento-card" data-aos="fade-up" data-aos-delay="100">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <span class="bento-badge bento-badge-indigo">VALUE 02</span>
-                <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Efficiency</span>
-              </div>
-
-              <h3 class="heading-serif text-[24px] sm:text-[26px] font-normal text-[#0B0E23] mb-4">
-                Focus Over Noise
-              </h3>
-
-              <p class="text-[14.5px] sm:text-[15px] leading-[1.75] text-slate-600 mb-6">
-                We prioritize actionable opportunities rather than overwhelming clients with unranked observations.
-              </p>
-            </div>
-
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-[11.5px] text-slate-500">
-              <span>Prioritization Matrix</span>
-              <span class="font-semibold text-slate-700">Ranked by Impact &amp; Effort</span>
-            </div>
-          </div>
-
-          <!-- Value 03: Transparency in Execution (4 cols) -->
-          <div class="lg:col-span-4 bento-card" data-aos="fade-up" data-aos-delay="150">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <span class="bento-badge bento-badge-indigo">VALUE 03</span>
-                <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Clarity</span>
-              </div>
-
-              <h3 class="heading-serif text-[22px] sm:text-[24px] font-normal text-[#0B0E23] mb-3">
-                Transparency in Execution
-              </h3>
-
-              <p class="text-[14px] leading-[1.7] text-slate-600 mb-5">
-                We define scope, communicate progress, and explain what has been completed and what remains.
-              </p>
-            </div>
-
-            <div class="pt-4 border-t border-slate-100 text-[11.5px] text-slate-500 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
-              <span>Defined Scope &amp; Regular Reporting</span>
-            </div>
-          </div>
-
-          <!-- Value 04: Accountability for Outcomes (4 cols) -->
-          <div class="lg:col-span-4 bento-card" data-aos="fade-up" data-aos-delay="200">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <span class="bento-badge bento-badge-coral">VALUE 04</span>
-                <span class="text-[11px] font-semibold text-[#FF4D1F] uppercase tracking-wider">Integrity</span>
-              </div>
-
-              <h3 class="heading-serif text-[22px] sm:text-[24px] font-normal text-[#0B0E23] mb-3">
-                Accountability for Outcomes
-              </h3>
-
-              <p class="text-[14px] leading-[1.7] text-slate-600 mb-5">
-                We track agreed indicators and use results to inform future decisions without promising outcomes
-                outside
-                our control.
-              </p>
-            </div>
-
-            <div class="pt-4 border-t border-slate-100 text-[11.5px] text-slate-500 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#FF4D1F]"></span>
-              <span>Agreed Indicators &amp; Honest Realism</span>
-            </div>
-          </div>
-
-          <!-- Value 05: Responsible Use of Data (4 cols) -->
-          <div class="lg:col-span-4 bento-card" data-aos="fade-up" data-aos-delay="250">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <span class="bento-badge bento-badge-green">VALUE 05</span>
-                <span class="text-[11px] font-semibold text-[#03C988] uppercase tracking-wider">Security &amp;
-                  Trust</span>
-              </div>
-
-              <h3 class="heading-serif text-[22px] sm:text-[24px] font-normal text-[#0B0E23] mb-3">
-                Responsible Use of Data
-              </h3>
-
-              <p class="text-[14px] leading-[1.7] text-slate-600 mb-5">
-                We respect applicable confidentiality, authorization, contractual, and regulatory standards to
-                protect
-                client and marketplace data.
-              </p>
-            </div>
-
-            <div class="pt-4 border-t border-slate-100 text-[11.5px] text-slate-500 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
-              <span>Strict Confidentiality Guaranteed</span>
-            </div>
-          </div>
-
-        </div>
-
       </div>
+
+      <!-- Band 2: BDaaS Editorial Content + Right DATAiLLAM Website Template -->
+      <div class="border-b border-[#0B0E23]/10 relative z-10">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6" data-aos="fade-up">
+            <h3 class="heading-serif text-[32px] sm:text-[40px] lg:text-[44px] font-normal leading-[1.1] tracking-tight text-[#0B0E23]">
+              <span class="text-[#cc0000]">B</span>usiness <span class="text-[#cc0000]">D</span>evelopment <br class="hidden sm:inline">
+              <span class="text-[#cc0000]">as a</span> <span class="text-[#cc0000]">S</span>ervice (<span class="text-[#cc0000]">BD</span>aa<span class="text-[#cc0000]">S</span>)
+            </h3>
+
+            <p class="text-[15px] sm:text-[16px] leading-[1.75] text-slate-600 max-w-xl font-normal">
+              DATAiLLAM pioneers Business Development as a Service (BDaaS) by embedding dedicated people, outbound
+              systems, and market intelligence into growth-stage companies. We dismantle operational complexity to build
+              predictable, high-impact revenue pipelines across global B2B markets.
+            </p>
+
+            <!-- Feature Pills -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-[12px] font-medium text-slate-700 shadow-2xs">
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+                <span>Outbound Pipelines</span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-[12px] font-medium text-slate-700 shadow-2xs">
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 7l-8.5 8.5-5-5L2 17M22 7h-6m6 0v6" />
+                </svg>
+                <span>Revenue Architecture</span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-[12px] font-medium text-slate-700 shadow-2xs">
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                </svg>
+                <span>Global Reach</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Right: DATAiLLAM Website Template inside 3D Browser Frame -->
+          <div class="lg:col-span-6 [perspective:1200px]" data-aos="fade-left" data-aos-delay="80">
+            <a href="https://www.dataillam.com/" target="_blank" rel="noopener noreferrer"
+              class="block bg-white border border-slate-200 rounded-[18px] overflow-hidden shadow-[0_32px_70px_-18px_rgba(11,14,35,0.22),0_6px_18px_-4px_rgba(11,14,35,0.06)] transition-transform duration-300 ease-out lg:[transform:rotateY(-8deg)_rotateX(4deg)] lg:hover:[transform:rotateY(0deg)_rotateX(0deg)] group"
+              aria-label="Open DATAiLLAM Website">
+              <!-- Browser Chrome Bar -->
+              <div class="bg-[#0B0E23] px-4 py-3 flex items-center justify-between border-b border-slate-800">
+                <span class="w-4" aria-hidden="true"></span>
+                <span class="font-mono text-[10.5px] text-slate-300 tracking-wide">
+                  https://www.dataillam.com
+                </span>
+                <span class="font-mono text-[10px] text-slate-400 group-hover:text-white transition-colors">
+                  &#8599;
+                </span>
+              </div>
+
+              <!-- DATAiLLAM Website Preview Image -->
+              <img src="../img/dataillam-bdaas.jpg" alt="DATAiLLAM BDaaS Official Website Preview"
+                class="w-full h-auto block object-cover">
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Band 3: Bottom CTA Row -->
+      <div class="relative z-10">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8 py-10 sm:py-12 flex flex-wrap items-center gap-4" data-aos="fade-up">
+          <a href="https://www.dataillam.com/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FF4D1F] to-[#FF6A3D] hover:from-[#E83F12] hover:to-[#FF4D1F] text-white text-[13px] font-bold tracking-wide shadow-[0_12px_28px_-4px_rgba(255,77,31,0.5)] transition-all transform hover:-translate-y-0.5">
+            <span>www.dataillam.com</span>
+            <span class="text-sm leading-none">&#8599;</span>
+          </a>
+
+          <a href="https://www.dataillam.com/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200/90 text-[12px] font-medium text-slate-700 hover:border-slate-300 transition-colors shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-[#03C988]"></span>
+            <span>Visit Portal</span>
+          </a>
+        </div>
+      </div>
+
     </section>
 
   </main>
