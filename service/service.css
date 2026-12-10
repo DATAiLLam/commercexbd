@@ -1335,9 +1335,9 @@ body {
     display: grid;
     position: absolute;
     top: -22%;
-    left: -4%;
-    width: 112%;
-    grid-template-columns: repeat(4, 1fr);
+    left: -6%;
+    width: 138%;
+    grid-template-columns: repeat(5, 1fr);
     gap: 24px;
     transform: rotate(-12deg) skewX(4deg) rotateX(10deg);
     transform-origin: 50% 50%;
@@ -1364,11 +1364,11 @@ body {
 
 @keyframes scrollColUpSlow {
   0% { transform: translateY(0); }
-  100% { transform: translateY(-50%); }
+  100% { transform: translateY(-33.3333%); }
 }
 
 @keyframes scrollColDownSlow {
-  0% { transform: translateY(-50%); }
+  0% { transform: translateY(-33.3333%); }
   100% { transform: translateY(0); }
 }
 
@@ -1390,6 +1390,40 @@ body {
 .col-down-4 {
   animation: scrollColDownSlow 38s linear infinite !important;
   will-change: transform;
+}
+
+.col-up-5 {
+  animation: scrollColUpSlow 35s linear infinite !important;
+  will-change: transform;
+}
+
+/* Dark Accent Cards in Carousel Columns 3, 4 & 5 (Tablet & Desktop) */
+@media (min-width: 640px) {
+  .col-up-3 .service-wall-card:nth-child(3n+2),
+  .col-down-4 .service-wall-card:nth-child(3n+1),
+  .col-up-5 .service-wall-card:nth-child(3n+2) {
+    background: #0B0E23 !important;
+    border-color: #1E293B !important;
+    color: #FFFFFF !important;
+  }
+
+  .col-up-3 .service-wall-card:nth-child(3n+2) h3,
+  .col-down-4 .service-wall-card:nth-child(3n+1) h3,
+  .col-up-5 .service-wall-card:nth-child(3n+2) h3 {
+    color: #FFFFFF !important;
+  }
+
+  .col-up-3 .service-wall-card:nth-child(3n+2) p,
+  .col-down-4 .service-wall-card:nth-child(3n+1) p,
+  .col-up-5 .service-wall-card:nth-child(3n+2) p {
+    color: #CBD5E1 !important;
+  }
+
+  .col-up-3 .service-wall-card:nth-child(3n+2) .border-slate-100,
+  .col-down-4 .service-wall-card:nth-child(3n+1) .border-slate-100,
+  .col-up-5 .service-wall-card:nth-child(3n+2) .border-slate-100 {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
 }
 
 /* Light Editorial Scrim */
@@ -1680,4 +1714,107 @@ body {
 #dossier-content-panel.fading {
   opacity: 0;
   transform: translateY(6px);
+}
+
+/* ==============================================================================
+   SERVICES HERO SECTION — WIDE-SCREEN ALIGNMENT (1440px & 1600px)
+   ============================================================================== */
+@media (min-width: 1440px) {
+  #service-hero-stage .max-w-7xl {
+    max-width: 1360px !important;
+  }
+
+  #service-hero-stage .sm\:max-w-\[54\%\] {
+    max-width: 740px !important;
+  }
+
+  #service-hero-stage h1 {
+    font-size: 64px !important;
+    line-height: 1.06 !important;
+  }
+
+  #service-hero-stage p {
+    font-size: 18.5px !important;
+    line-height: 1.72 !important;
+  }
+}
+
+@media (min-width: 1600px) {
+  #service-hero-stage .max-w-7xl {
+    max-width: 1500px !important;
+  }
+
+  #service-hero-stage .sm\:max-w-\[54\%\] {
+    max-width: 800px !important;
+  }
+
+  #service-hero-stage h1 {
+    font-size: 70px !important;
+    line-height: 1.05 !important;
+  }
+
+  #service-hero-stage p {
+    font-size: 19.5px !important;
+    line-height: 1.72 !important;
+  }
+}
+
+@media (min-width: 1800px) {
+  #service-hero-stage .max-w-7xl {
+    max-width: 1680px !important;
+  }
+
+  #service-hero-stage .sm\:max-w-\[54\%\] {
+    max-width: 880px !important;
+  }
+
+  #service-hero-stage h1 {
+    font-size: 76px !important;
+    line-height: 1.04 !important;
+  }
+
+  #service-hero-stage p {
+    font-size: 20.5px !important;
+    line-height: 1.72 !important;
+  }
+}
+
+@media (min-width: 2000px) {
+  #service-hero-stage .max-w-7xl {
+    max-width: 1860px !important;
+  }
+
+  #service-hero-stage .sm\:max-w-\[54\%\] {
+    max-width: 960px !important;
+  }
+
+  #service-hero-stage h1 {
+    font-size: 82px !important;
+    line-height: 1.04 !important;
+  }
+
+  #service-hero-stage p {
+    font-size: 22px !important;
+    line-height: 1.72 !important;
+  }
+}
+
+@media (min-width: 2560px) {
+  #service-hero-stage .max-w-7xl {
+    max-width: 2360px !important;
+  }
+
+  #service-hero-stage .sm\:max-w-\[54\%\] {
+    max-width: 1160px !important;
+  }
+
+  #service-hero-stage h1 {
+    font-size: 96px !important;
+    line-height: 1.04 !important;
+  }
+
+  #service-hero-stage p {
+    font-size: 25px !important;
+    line-height: 1.72 !important;
+  }
 }
