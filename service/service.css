@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vesper+Libre:wght@400;700&display=swap');
 
 :root {
-  --indigo-night: #0B0E23;
+  --indigo-night: #082F49;
   --cyber-coral: #FF4D1F;
   --prosperity-green: #03C988;
   --minty-sage: #EFF8F6;
@@ -1607,8 +1607,8 @@ body {
   .col-up-3 .service-wall-card:nth-child(3n+2),
   .col-down-4 .service-wall-card:nth-child(3n+1),
   .col-up-5 .service-wall-card:nth-child(3n+2) {
-    background: #0B0E23 !important;
-    border-color: #1E293B !important;
+    background: #082F49 !important;
+    border-color: #0C4A6E !important;
     color: #FFFFFF !important;
   }
 
