@@ -1403,8 +1403,66 @@ body {
 }
 
 /* ==========================================================================
-   ABOUT PAGE — SECTION 2 & SECTION 3 ULTRAWIDE SCALING (1600px+)
+   ABOUT PAGE — SECTION 2 DIAL ANIMATION & SECTION 2/3 ULTRAWIDE SCALING
    ========================================================================== */
+
+@keyframes dialRotateCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dial-orbit-inner {
+  transform-origin: 240px 205px;
+  animation: dialRotateCW 14s linear infinite;
+}
+
+/* On mobile & tablet (<1024px), swap outer orbital arrows to left/right so vertical stems sit cleanly top/bottom */
+@media (max-width: 1023px) {
+  .dial-orbit-outer {
+    transform-origin: 240px 205px;
+    transform: rotate(90deg);
+  }
+}
+
+.center-dial-stage {
+  perspective: 900px;
+}
+
+.center-dial-flipper {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotateY(0deg);
+  will-change: transform;
+}
+
+.center-dial-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.center-dial-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.center-dial-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial-orbit-inner {
+    animation: none;
+  }
+  .center-dial-flipper {
+    transition: none;
+  }
+}
 
 @media (min-width: 1600px) {
   /* Section 2: Purpose, Vision & Mission */
@@ -1413,45 +1471,22 @@ body {
     padding-bottom: 7.5rem !important;
   }
 
+  main>section:nth-child(2) .max-w-\[1460px\] {
+    max-width: 1520px !important;
+  }
+
   main>section:nth-child(2) .max-w-5xl {
-    max-width: 1240px !important;
-  }
-
-  main>section:nth-child(2) .max-w-\[900px\] {
-    max-width: 1100px !important;
-  }
-
-  main>section:nth-child(2) .max-w-2xl {
-    max-width: 920px !important;
+    max-width: 1120px !important;
   }
 
   main>section:nth-child(2) h1 {
-    font-size: 2.85rem !important;
-    line-height: 1.15 !important;
-  }
-
-  main>section:nth-child(2) h2 {
-    font-size: 2.35rem !important;
+    font-size: 3.35rem !important;
+    line-height: 1.12 !important;
   }
 
   main>section:nth-child(2) article p {
-    font-size: 1.22rem !important;
+    font-size: 1.1rem !important;
     line-height: 1.65 !important;
-  }
-
-  main>section:nth-child(2) article > div:has(svg) {
-    width: 144px !important;
-    min-height: 245px !important;
-  }
-
-  main>section:nth-child(2) article > div:has(svg) svg:first-of-type {
-    width: 82px !important;
-    height: 82px !important;
-  }
-
-  main>section:nth-child(2) article > div:has(svg) svg:last-of-type {
-    width: 142px !important;
-    height: 142px !important;
   }
 
   /* Section 3: DATAiLLAM / BDaaS */
@@ -1484,43 +1519,20 @@ body {
     padding-bottom: 9rem !important;
   }
 
-  main>section:nth-child(2) .max-w-5xl {
-    max-width: 1480px !important;
+  main>section:nth-child(2) .max-w-\[1460px\] {
+    max-width: 1800px !important;
   }
 
-  main>section:nth-child(2) .max-w-\[900px\] {
+  main>section:nth-child(2) .max-w-5xl {
     max-width: 1320px !important;
   }
 
-  main>section:nth-child(2) .max-w-2xl {
-    max-width: 1120px !important;
-  }
-
   main>section:nth-child(2) h1 {
-    font-size: 3.5rem !important;
-  }
-
-  main>section:nth-child(2) h2 {
-    font-size: 2.75rem !important;
+    font-size: 3.75rem !important;
   }
 
   main>section:nth-child(2) article p {
-    font-size: 1.38rem !important;
-  }
-
-  main>section:nth-child(2) article > div:has(svg) {
-    width: 168px !important;
-    min-height: 280px !important;
-  }
-
-  main>section:nth-child(2) article > div:has(svg) svg:first-of-type {
-    width: 96px !important;
-    height: 96px !important;
-  }
-
-  main>section:nth-child(2) article > div:has(svg) svg:last-of-type {
-    width: 164px !important;
-    height: 164px !important;
+    font-size: 1.24rem !important;
   }
 
   /* Section 3: DATAiLLAM / BDaaS */
@@ -1552,43 +1564,20 @@ body {
     padding-bottom: 11rem !important;
   }
 
+  main>section:nth-child(2) .max-w-\[1460px\] {
+    max-width: 2100px !important;
+  }
+
   main>section:nth-child(2) .max-w-5xl {
-    max-width: 1760px !important;
-  }
-
-  main>section:nth-child(2) .max-w-\[900px\] {
-    max-width: 1560px !important;
-  }
-
-  main>section:nth-child(2) .max-w-2xl {
-    max-width: 1320px !important;
+    max-width: 1520px !important;
   }
 
   main>section:nth-child(2) h1 {
-    font-size: 4.1rem !important;
-  }
-
-  main>section:nth-child(2) h2 {
-    font-size: 3.15rem !important;
+    font-size: 4.25rem !important;
   }
 
   main>section:nth-child(2) article p {
-    font-size: 1.55rem !important;
-  }
-
-  main>section:nth-child(2) article > div:has(svg) {
-    width: 192px !important;
-    min-height: 315px !important;
-  }
-
-  main>section:nth-child(2) article > div:has(svg) svg:first-of-type {
-    width: 110px !important;
-    height: 110px !important;
-  }
-
-  main>section:nth-child(2) article > div:has(svg) svg:last-of-type {
-    width: 186px !important;
-    height: 186px !important;
+    font-size: 1.4rem !important;
   }
 
   /* Section 3: DATAiLLAM / BDaaS */
@@ -1611,12 +1600,4 @@ body {
   main>section:nth-child(3) .lg\:col-span-6 p {
     font-size: 1.45rem !important;
   }
-}
-
-/* Justify all paragraphs */
-main p,
-footer .md\:col-span-5 p,
-footer .md\:col-span-4 p {
-  text-align: justify;
-  text-justify: inter-word;
 }

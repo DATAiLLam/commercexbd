@@ -306,13 +306,13 @@ body {
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 490px;
+  max-width: 560px;
 }
 .human-img {
   width: 100%;
-  max-width: 460px;
+  max-width: 100%;
   height: auto;
-  max-height: 580px;
+  max-height: 590px;
   object-fit: contain;
   filter: drop-shadow(0 20px 40px rgba(11, 14, 35, 0.10));
   transition: transform 0.4s ease;
@@ -1566,7 +1566,7 @@ html, body {
 /* ——— 5. Breakpoint: 2560px (4K / Ultrawide) ——— */
 @media (min-width: 2200px) {
   #hero-interactive-stage .human-visual-wrapper {
-    max-width: 860px !important;
+    max-width: 840px !important;
   }
   #hero-interactive-stage .human-hero-col {
     display: flex;
@@ -1817,7 +1817,7 @@ html, body {
     max-width: 640px !important;
   }
   #hero-interactive-stage .human-visual-wrapper {
-    max-width: 580px !important;
+    max-width: 620px !important;
   }
 }
 
@@ -1836,7 +1836,10 @@ html, body {
     max-width: 700px !important;
   }
   #hero-interactive-stage .human-visual-wrapper {
-    max-width: 660px !important;
+    max-width: 680px !important;
+  }
+  #hero-interactive-stage .human-img {
+    max-height: 650px;
   }
 }
 
@@ -1853,6 +1856,9 @@ html, body {
   }
   #hero-interactive-stage .human-visual-wrapper {
     max-width: 740px !important;
+  }
+  #hero-interactive-stage .human-img {
+    max-height: 730px;
   }
 }
 
@@ -1883,7 +1889,7 @@ html, body {
 
 @media (min-width: 2200px) {
   #hero-interactive-stage .human-visual-wrapper {
-    max-width: 860px !important;
+    max-width: 840px !important;
   }
   #hero-interactive-stage .human-hero-col {
     display: flex;
@@ -1904,7 +1910,10 @@ html, body {
     max-width: 920px !important;
   }
   #hero-interactive-stage .human-visual-wrapper {
-    max-width: 940px !important;
+    max-width: 920px !important;
+  }
+  #hero-interactive-stage .human-img {
+    max-height: 880px;
   }
   #hero-interactive-stage .btn-coral,
   #hero-interactive-stage .btn-outline-indigo {
@@ -1915,7 +1924,7 @@ html, body {
 
 @media (min-width: 2650px) {
   #hero-interactive-stage .human-visual-wrapper {
-    max-width: 1020px !important;
+    max-width: 980px !important;
   }
   #hero-interactive-stage h1 {
     font-size: 106px !important;
@@ -1924,14 +1933,6 @@ html, body {
     font-size: 28px !important;
     max-width: 980px !important;
   }
-}
-
-/* Justify all paragraphs */
-main p,
-footer .md\:col-span-5 p,
-footer .md\:col-span-4 p {
-  text-align: justify;
-  text-justify: inter-word;
 }
 
 
