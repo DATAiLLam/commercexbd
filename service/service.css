@@ -2085,3 +2085,12 @@ body {
     line-height: 1.72 !important;
   }
 }
+
+/* Justify all paragraphs & FAQ answers */
+main p,
+main .faq-answer,
+footer .md\:col-span-5 p,
+footer .md\:col-span-4 p {
+  text-align: justify;
+  text-justify: inter-word;
+}

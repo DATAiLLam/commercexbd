@@ -1612,3 +1612,11 @@ body {
     font-size: 1.45rem !important;
   }
 }
+
+/* Justify all paragraphs */
+main p,
+footer .md\:col-span-5 p,
+footer .md\:col-span-4 p {
+  text-align: justify;
+  text-justify: inter-word;
+}
